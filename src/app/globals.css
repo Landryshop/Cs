@@ -1,0 +1,51 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --navy: #0b1f44;
+  --orange: #f26a21;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  color: #1e293b;
+  background: #ffffff;
+}
+
+@layer components {
+  .container-cs {
+    @apply mx-auto w-full max-w-[1200px] px-4 sm:px-6;
+  }
+
+  .btn-orange {
+    @apply inline-flex items-center justify-center gap-2 rounded-md bg-brand-orange px-6 py-3 font-heading text-sm font-semibold text-white shadow-lg shadow-brand-orange/20 transition hover:bg-brand-orange-dark;
+  }
+
+  .btn-blue {
+    @apply inline-flex items-center justify-center gap-2 rounded-md bg-brand-blue px-6 py-3 font-heading text-sm font-semibold text-white transition hover:bg-brand-light;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-md border border-white/40 px-6 py-3 font-heading text-sm font-semibold text-white transition hover:bg-white/10;
+  }
+
+  .section-title {
+    @apply font-heading text-2xl font-bold uppercase tracking-tight text-navy sm:text-3xl;
+  }
+
+  .card {
+    @apply rounded-xl border border-slate-100 bg-white shadow-sm;
+  }
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
