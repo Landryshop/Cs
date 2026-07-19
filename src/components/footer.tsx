@@ -8,11 +8,12 @@ import {
   FaTiktok,
 } from "react-icons/fa";
 import { Logo } from "./logo";
-import { navLinks, site } from "@/lib/site";
+import { navLinks } from "@/lib/site";
+import type { SiteSettings } from "@/lib/settings";
 
 const services = navLinks.find((l) => l.label === "Services")?.children ?? [];
 
-export function Footer() {
+export function Footer({ settings }: { settings: SiteSettings }) {
   return (
     <footer className="bg-navy-950 text-slate-300">
       {/* CTA band */}
@@ -32,13 +33,13 @@ export function Footer() {
             <span>Accompagnement de A à Z</span>
           </div>
           <a
-            href={`tel:${site.phone.replace(/\s/g, "")}`}
+            href={`tel:${settings.phone.replace(/\s/g, "")}`}
             className="flex items-center gap-3 rounded-lg bg-navy px-6 py-3 text-white"
           >
             <FiPhone className="text-2xl" />
             <span>
               <span className="block font-heading text-lg font-bold">
-                {site.phone}
+                {settings.phone}
               </span>
               <span className="text-xs">CONTACTEZ-NOUS</span>
             </span>
@@ -48,18 +49,22 @@ export function Footer() {
 
       <div className="container-cs grid grid-cols-1 gap-10 py-14 md:grid-cols-2 lg:grid-cols-4">
         <div>
-          <Logo variant="light" />
+          <Logo
+            variant="light"
+            logoUrl={settings.logoUrl}
+            name={settings.name}
+          />
           <p className="mt-4 text-sm leading-relaxed text-slate-400">
-            {site.description} Ensemble, construisons un avenir durable et
+            {settings.description} Ensemble, construisons un avenir durable et
             prospère.
           </p>
           <div className="mt-5 flex gap-2">
             {[
-              { icon: FaFacebookF, href: site.socials.facebook },
-              { icon: FaLinkedinIn, href: site.socials.linkedin },
-              { icon: FaInstagram, href: site.socials.instagram },
-              { icon: FaYoutube, href: site.socials.youtube },
-              { icon: FaTiktok, href: site.socials.tiktok },
+              { icon: FaFacebookF, href: settings.socials.facebook },
+              { icon: FaLinkedinIn, href: settings.socials.linkedin },
+              { icon: FaInstagram, href: settings.socials.instagram },
+              { icon: FaYoutube, href: settings.socials.youtube },
+              { icon: FaTiktok, href: settings.socials.tiktok },
             ].map(({ icon: Icon, href }, i) => (
               <a
                 key={i}
@@ -109,19 +114,19 @@ export function Footer() {
           <ul className="space-y-3 text-sm">
             <li className="flex gap-2">
               <FiMapPin className="mt-0.5 shrink-0 text-brand-orange" />{" "}
-              {site.address}
+              {settings.address}
             </li>
             <li className="flex gap-2">
               <FiPhone className="mt-0.5 shrink-0 text-brand-orange" />{" "}
-              {site.phone}
+              {settings.phone}
             </li>
             <li className="flex gap-2">
               <FiMail className="mt-0.5 shrink-0 text-brand-orange" />{" "}
-              {site.email}
+              {settings.email}
             </li>
             <li className="flex gap-2">
               <FiGlobe className="mt-0.5 shrink-0 text-brand-orange" />{" "}
-              {site.website}
+              {settings.website}
             </li>
           </ul>
           <h4 className="mb-3 mt-6 font-heading text-sm font-bold uppercase tracking-wide text-white">
@@ -146,7 +151,7 @@ export function Footer() {
       <div className="border-t border-white/10">
         <div className="container-cs flex flex-col items-center justify-between gap-3 py-5 text-xs text-slate-400 md:flex-row">
           <span>
-            © {new Date().getFullYear()} {site.legalName} - Tous droits
+            © {new Date().getFullYear()} {settings.legalName} - Tous droits
             réservés.
           </span>
           <div className="flex gap-5">

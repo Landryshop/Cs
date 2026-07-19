@@ -21,11 +21,18 @@ import {
   FaYoutube,
 } from "react-icons/fa";
 import { Logo } from "./logo";
-import { navLinks, site } from "@/lib/site";
+import { navLinks } from "@/lib/site";
+import type { SiteSettings } from "@/lib/settings";
 import { useCart } from "./cart-context";
 import type { SessionPayload } from "@/lib/auth";
 
-export function Header({ session }: { session: SessionPayload | null }) {
+export function Header({
+  session,
+  settings,
+}: {
+  session: SessionPayload | null;
+  settings: SiteSettings;
+}) {
   const pathname = usePathname();
   const { count } = useCart();
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -45,39 +52,39 @@ export function Header({ session }: { session: SessionPayload | null }) {
         <div className="container-cs flex h-10 items-center justify-between text-xs">
           <div className="flex items-center gap-6">
             <span className="flex items-center gap-1.5">
-              <FiMapPin className="text-brand-orange" /> {site.address}
+              <FiMapPin className="text-brand-orange" /> {settings.address}
             </span>
             <span className="flex items-center gap-1.5">
-              <FiPhone className="text-brand-orange" /> {site.phone}
+              <FiPhone className="text-brand-orange" /> {settings.phone}
             </span>
             <span className="flex items-center gap-1.5">
-              <FiMail className="text-brand-orange" /> {site.email}
+              <FiMail className="text-brand-orange" /> {settings.email}
             </span>
           </div>
           <div className="flex items-center gap-3 text-sm">
             <a
-              href={site.socials.facebook}
+              href={settings.socials.facebook}
               aria-label="Facebook"
               className="hover:text-brand-orange"
             >
               <FaFacebookF />
             </a>
             <a
-              href={site.socials.linkedin}
+              href={settings.socials.linkedin}
               aria-label="LinkedIn"
               className="hover:text-brand-orange"
             >
               <FaLinkedinIn />
             </a>
             <a
-              href={site.socials.instagram}
+              href={settings.socials.instagram}
               aria-label="Instagram"
               className="hover:text-brand-orange"
             >
               <FaInstagram />
             </a>
             <a
-              href={site.socials.youtube}
+              href={settings.socials.youtube}
               aria-label="YouTube"
               className="hover:text-brand-orange"
             >
@@ -90,7 +97,7 @@ export function Header({ session }: { session: SessionPayload | null }) {
       {/* Main nav */}
       <div className="border-b border-slate-100 bg-white/95 backdrop-blur">
         <div className="container-cs flex h-20 items-center justify-between gap-4">
-          <Logo />
+          <Logo logoUrl={settings.logoUrl} name={settings.name} />
 
           <nav className="hidden items-center gap-1 xl:flex">
             {navLinks.map((link) =>

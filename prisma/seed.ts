@@ -280,6 +280,34 @@ async function main() {
           unitPrice: p.price,
         })),
       },
+      delivery: {
+        create: {
+          type: "HOME",
+          status: "IN_TRANSIT",
+          recipientName: client.name,
+          address: "57 Boulevard du 30 Juin, Gombe",
+          city: "Kinshasa",
+          phone: client.phone,
+          carrier: "CS Express",
+          trackingNumber: "CSX-DEMO-0001",
+          events: {
+            create: [
+              { status: "PENDING", note: "Commande reçue." },
+              { status: "PREPARING", note: "Préparation du colis." },
+              {
+                status: "SHIPPED",
+                note: "Colis remis au transporteur.",
+                location: "Entrepôt Kinshasa",
+              },
+              {
+                status: "IN_TRANSIT",
+                note: "Colis en cours d'acheminement.",
+                location: "Kinshasa",
+              },
+            ],
+          },
+        },
+      },
     },
   });
 

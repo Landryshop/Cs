@@ -6,12 +6,18 @@ const items: NavItem[] = [
   { label: "Tableau de bord", href: "/espace-staff", icon: "grid" },
   { label: "Gestion de stock", href: "/espace-staff/produits", icon: "box" },
   { label: "Commandes", href: "/espace-staff/commandes", icon: "bag" },
+  { label: "Livraisons", href: "/espace-staff/livraisons", icon: "truck" },
   { label: "Devis", href: "/espace-staff/devis", icon: "file" },
   { label: "Clients", href: "/espace-staff/clients", icon: "users" },
   { label: "Messages", href: "/espace-staff/messages", icon: "message" },
 ];
 
 const adminItems: NavItem[] = [
+  {
+    label: "Paramètres du site",
+    href: "/espace-staff/parametres",
+    icon: "settings",
+  },
   {
     label: "Journal d'activité",
     href: "/espace-staff/activite",

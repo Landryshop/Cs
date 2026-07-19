@@ -44,6 +44,13 @@ export async function requireStaff(): Promise<SessionPayload | null> {
   return session;
 }
 
+/** Returns the session only if the user is ADMIN, otherwise null. */
+export async function requireAdmin(): Promise<SessionPayload | null> {
+  const session = await getSession();
+  if (!session || session.role !== "ADMIN") return null;
+  return session;
+}
+
 export async function destroySession() {
   cookies().delete(SESSION_COOKIE);
 }

@@ -1,5 +1,10 @@
 import { z } from "zod";
-import { OrderStatus, QuoteStatus } from "@prisma/client";
+import {
+  DeliveryStatus,
+  DeliveryType,
+  OrderStatus,
+  QuoteStatus,
+} from "@prisma/client";
 import { ValidationError } from "./api";
 
 /** Password policy: at least 8 characters, including a letter and a digit. */
@@ -116,6 +121,36 @@ export const quoteStatusSchema = z.object({
   status: z.nativeEnum(QuoteStatus, {
     errorMap: () => ({ message: "Statut invalide." }),
   }),
+});
+
+const deliveryStatusField = z.nativeEnum(DeliveryStatus, {
+  errorMap: () => ({ message: "Statut de livraison invalide." }),
+});
+
+export const deliveryCreateSchema = z.object({
+  orderId: requiredText("La commande"),
+  type: z.nativeEnum(DeliveryType, {
+    errorMap: () => ({ message: "Type de livraison invalide." }),
+  }),
+});
+
+export const deliveryUpdateSchema = z.object({
+  status: deliveryStatusField.optional(),
+  type: z
+    .nativeEnum(DeliveryType, {
+      errorMap: () => ({ message: "Type de livraison invalide." }),
+    })
+    .optional(),
+  recipientName: nullableString,
+  address: nullableString,
+  city: nullableString,
+  phone: nullableString,
+  carrier: nullableString,
+  trackingNumber: nullableString,
+  onlineUrl: nullableString,
+  note: nullableString,
+  eventNote: nullableString,
+  location: nullableString,
 });
 
 /**

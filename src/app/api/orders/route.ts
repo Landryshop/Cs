@@ -60,6 +60,15 @@ export async function POST(req: Request) {
               unitPrice: li.product.price,
             })),
           },
+          delivery: {
+            create: {
+              type: "HOME",
+              status: "PENDING",
+              events: {
+                create: { status: "PENDING", note: "Commande reçue." },
+              },
+            },
+          },
         },
       });
       for (const li of lineItems) {
