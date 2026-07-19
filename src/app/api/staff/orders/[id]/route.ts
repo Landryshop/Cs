@@ -1,27 +1,31 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { getSession } from "@/lib/auth";
+import { requireStaff } from "@/lib/auth";
+import { apiError, handleUnexpectedError } from "@/lib/api";
+import { OrderStatus } from "@prisma/client";
 
-const allowed = ["PENDING", "CONFIRMED", "SHIPPED", "DELIVERED", "CANCELLED"];
+const allowed = Object.values(OrderStatus) as string[];
 
 export async function PATCH(
   req: Request,
   { params }: { params: { id: string } }
 ) {
-  const session = await getSession();
-  if (!session || session.role === "CLIENT") {
-    return NextResponse.json({ error: "Non autorisé." }, { status: 403 });
+  try {
+    const session = await requireStaff();
+    if (!session) return apiError("Non autorisé.", 403);
+
+    const { status } = await req.json();
+    if (!allowed.includes(status)) {
+      return apiError("Statut invalide.", 400);
+    }
+
+    await prisma.order.update({
+      where: { id: params.id },
+      data: { status },
+    });
+
+    return NextResponse.json({ ok: true });
+  } catch (error) {
+    return handleUnexpectedError("staff/orders/[id]:PATCH", error);
   }
-
-  const { status } = await req.json();
-  if (!allowed.includes(status)) {
-    return NextResponse.json({ error: "Statut invalide." }, { status: 400 });
-  }
-
-  await prisma.order.update({
-    where: { id: params.id },
-    data: { status },
-  });
-
-  return NextResponse.json({ ok: true });
 }
