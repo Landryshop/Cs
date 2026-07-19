@@ -45,3 +45,82 @@ export async function logAudit(
     console.error("[audit] échec d'enregistrement:", error);
   }
 }
+
+export type AuditLogRow = {
+  id: string;
+  action: string;
+  ip: string | null;
+  metadata: string | null;
+  createdAt: Date;
+  user: { name: string; email: string } | null;
+};
+
+export type AuditLogPage = {
+  rows: AuditLogRow[];
+  total: number;
+  page: number;
+  pageSize: number;
+  pageCount: number;
+};
+
+/** Paginated, optionally action-filtered audit log with resolved user info. */
+export async function listAuditLogs({
+  action,
+  page = 1,
+  pageSize = 25,
+}: {
+  action?: string;
+  page?: number;
+  pageSize?: number;
+}): Promise<AuditLogPage> {
+  const where = action ? { action } : {};
+  const safePage = Math.max(1, page);
+
+  const [total, entries] = await Promise.all([
+    prisma.auditLog.count({ where }),
+    prisma.auditLog.findMany({
+      where,
+      orderBy: { createdAt: "desc" },
+      skip: (safePage - 1) * pageSize,
+      take: pageSize,
+    }),
+  ]);
+
+  const userIds = Array.from(
+    new Set(entries.map((e) => e.userId).filter((v): v is string => !!v))
+  );
+  const users = userIds.length
+    ? await prisma.user.findMany({
+        where: { id: { in: userIds } },
+        select: { id: true, name: true, email: true },
+      })
+    : [];
+  const userMap = new Map(users.map((u) => [u.id, u]));
+
+  const rows: AuditLogRow[] = entries.map((e) => ({
+    id: e.id,
+    action: e.action,
+    ip: e.ip,
+    metadata: e.metadata,
+    createdAt: e.createdAt,
+    user: e.userId ? (userMap.get(e.userId) ?? null) : null,
+  }));
+
+  return {
+    rows,
+    total,
+    page: safePage,
+    pageSize,
+    pageCount: Math.max(1, Math.ceil(total / pageSize)),
+  };
+}
+
+/** Distinct action values present in the log, for filter dropdowns. */
+export async function listAuditActions(): Promise<string[]> {
+  const rows = await prisma.auditLog.findMany({
+    distinct: ["action"],
+    select: { action: true },
+    orderBy: { action: "asc" },
+  });
+  return rows.map((r) => r.action);
+}
