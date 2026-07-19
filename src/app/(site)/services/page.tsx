@@ -6,7 +6,8 @@ import { services } from "@/lib/services-data";
 
 export const metadata: Metadata = {
   title: "Nos services",
-  description: "Découvrez les 8 domaines d'expertise de COMPUTING SERVICES SARL.",
+  description:
+    "Découvrez les 8 domaines d'expertise de COMPUTING SERVICES SARL.",
 };
 
 export default function ServicesPage() {
@@ -28,7 +29,9 @@ export default function ServicesPage() {
               <span className="mb-4 flex h-14 w-14 items-center justify-center rounded-xl bg-navy-50 text-2xl text-brand-blue transition group-hover:bg-brand-orange group-hover:text-white">
                 <Icon />
               </span>
-              <h3 className="font-heading text-lg font-bold text-navy">{title}</h3>
+              <h3 className="font-heading text-lg font-bold text-navy">
+                {title}
+              </h3>
               <p className="mt-2 flex-1 text-sm text-slate-500">{short}</p>
               <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-orange">
                 En savoir plus <FiArrowRight />

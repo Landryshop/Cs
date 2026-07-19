@@ -1,6 +1,12 @@
 import { Metadata } from "next";
 import Link from "next/link";
-import { FiTarget, FiEye, FiHeart, FiArrowRight, FiCheck } from "react-icons/fi";
+import {
+  FiTarget,
+  FiEye,
+  FiHeart,
+  FiArrowRight,
+  FiCheck,
+} from "react-icons/fi";
 import { PageHero } from "@/components/page-hero";
 import { stats } from "@/lib/site";
 
@@ -57,15 +63,16 @@ export default function AboutPage() {
             </h2>
             <p className="mt-4 leading-relaxed text-slate-600">
               Basée à Kinshasa, COMPUTING SERVICES SARL est une entreprise
-              multisectorielle qui met la technologie et l&apos;innovation au service de
-              votre croissance. De l&apos;informatique à l&apos;import-export, en passant
-              par l&apos;immobilier, les voyages et les solutions digitales, nous
-              couvrons huit domaines d&apos;expertise pour répondre à tous vos besoins.
+              multisectorielle qui met la technologie et l&apos;innovation au
+              service de votre croissance. De l&apos;informatique à
+              l&apos;import-export, en passant par l&apos;immobilier, les
+              voyages et les solutions digitales, nous couvrons huit domaines
+              d&apos;expertise pour répondre à tous vos besoins.
             </p>
             <p className="mt-4 leading-relaxed text-slate-600">
-              Notre force réside dans notre capacité à proposer des solutions intégrées,
-              portées par une équipe passionnée et des partenariats solides avec les plus
-              grands acteurs technologiques.
+              Notre force réside dans notre capacité à proposer des solutions
+              intégrées, portées par une équipe passionnée et des partenariats
+              solides avec les plus grands acteurs technologiques.
             </p>
             <Link href="/contact" className="btn-orange mt-6">
               Travaillons ensemble <FiArrowRight />
@@ -91,7 +98,9 @@ export default function AboutPage() {
               <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-navy-950 text-xl text-brand-orange">
                 <Icon />
               </span>
-              <h3 className="mt-4 font-heading text-lg font-bold text-navy">{title}</h3>
+              <h3 className="mt-4 font-heading text-lg font-bold text-navy">
+                {title}
+              </h3>
               <p className="mt-2 text-sm text-slate-500">{text}</p>
             </div>
           ))}
@@ -105,14 +114,17 @@ export default function AboutPage() {
               Pourquoi nous faire confiance ?
             </h3>
             <p className="mt-3 text-slate-300">
-              Nous nous engageons à livrer des résultats concrets et durables pour chacun
-              de nos clients.
+              Nous nous engageons à livrer des résultats concrets et durables
+              pour chacun de nos clients.
             </p>
           </div>
           <div className="order-1 lg:order-2">
             <ul className="grid grid-cols-1 gap-3">
               {commitments.map((c) => (
-                <li key={c} className="flex items-center gap-3 rounded-lg bg-navy-50 p-4 text-sm">
+                <li
+                  key={c}
+                  className="flex items-center gap-3 rounded-lg bg-navy-50 p-4 text-sm"
+                >
                   <FiCheck className="shrink-0 text-brand-orange" /> {c}
                 </li>
               ))}

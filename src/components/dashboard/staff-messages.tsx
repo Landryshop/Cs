@@ -10,7 +10,11 @@ type Conversation = {
   messages: ThreadMessage[];
 };
 
-export function StaffMessages({ conversations }: { conversations: Conversation[] }) {
+export function StaffMessages({
+  conversations,
+}: {
+  conversations: Conversation[];
+}) {
   const [activeId, setActiveId] = useState<string | null>(
     conversations[0]?.id ?? null
   );
@@ -38,7 +42,9 @@ export function StaffMessages({ conversations }: { conversations: Conversation[]
                     activeId === c.id ? "bg-navy-50" : "hover:bg-navy-50/50"
                   }`}
                 >
-                  <p className="font-heading text-sm font-bold text-navy">{c.name}</p>
+                  <p className="font-heading text-sm font-bold text-navy">
+                    {c.name}
+                  </p>
                   <p className="truncate text-xs text-slate-500">
                     {last ? last.body : "Nouvelle conversation"}
                   </p>

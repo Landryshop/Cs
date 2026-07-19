@@ -1,11 +1,5 @@
 import Link from "next/link";
-import {
-  FiMapPin,
-  FiPhone,
-  FiMail,
-  FiGlobe,
-  FiSend,
-} from "react-icons/fi";
+import { FiMapPin, FiPhone, FiMail, FiGlobe, FiSend } from "react-icons/fi";
 import {
   FaFacebookF,
   FaLinkedinIn,
@@ -43,7 +37,9 @@ export function Footer() {
           >
             <FiPhone className="text-2xl" />
             <span>
-              <span className="block font-heading text-lg font-bold">{site.phone}</span>
+              <span className="block font-heading text-lg font-bold">
+                {site.phone}
+              </span>
               <span className="text-xs">CONTACTEZ-NOUS</span>
             </span>
           </a>
@@ -54,7 +50,8 @@ export function Footer() {
         <div>
           <Logo variant="light" />
           <p className="mt-4 text-sm leading-relaxed text-slate-400">
-            {site.description} Ensemble, construisons un avenir durable et prospère.
+            {site.description} Ensemble, construisons un avenir durable et
+            prospère.
           </p>
           <div className="mt-5 flex gap-2">
             {[
@@ -111,16 +108,20 @@ export function Footer() {
           </h4>
           <ul className="space-y-3 text-sm">
             <li className="flex gap-2">
-              <FiMapPin className="mt-0.5 shrink-0 text-brand-orange" /> {site.address}
+              <FiMapPin className="mt-0.5 shrink-0 text-brand-orange" />{" "}
+              {site.address}
             </li>
             <li className="flex gap-2">
-              <FiPhone className="mt-0.5 shrink-0 text-brand-orange" /> {site.phone}
+              <FiPhone className="mt-0.5 shrink-0 text-brand-orange" />{" "}
+              {site.phone}
             </li>
             <li className="flex gap-2">
-              <FiMail className="mt-0.5 shrink-0 text-brand-orange" /> {site.email}
+              <FiMail className="mt-0.5 shrink-0 text-brand-orange" />{" "}
+              {site.email}
             </li>
             <li className="flex gap-2">
-              <FiGlobe className="mt-0.5 shrink-0 text-brand-orange" /> {site.website}
+              <FiGlobe className="mt-0.5 shrink-0 text-brand-orange" />{" "}
+              {site.website}
             </li>
           </ul>
           <h4 className="mb-3 mt-6 font-heading text-sm font-bold uppercase tracking-wide text-white">
@@ -132,7 +133,10 @@ export function Footer() {
               placeholder="Votre email"
               className="w-full bg-transparent px-3 py-2 text-sm text-white placeholder:text-slate-400 focus:outline-none"
             />
-            <button className="flex items-center bg-brand-orange px-3 text-white" aria-label="S'abonner">
+            <button
+              className="flex items-center bg-brand-orange px-3 text-white"
+              aria-label="S'abonner"
+            >
               <FiSend />
             </button>
           </form>
@@ -141,7 +145,10 @@ export function Footer() {
 
       <div className="border-t border-white/10">
         <div className="container-cs flex flex-col items-center justify-between gap-3 py-5 text-xs text-slate-400 md:flex-row">
-          <span>© {new Date().getFullYear()} {site.legalName} - Tous droits réservés.</span>
+          <span>
+            © {new Date().getFullYear()} {site.legalName} - Tous droits
+            réservés.
+          </span>
           <div className="flex gap-5">
             <Link href="/mentions-legales" className="hover:text-brand-orange">
               Mentions légales

@@ -1,7 +1,14 @@
 "use client";
 
 import { useState } from "react";
-import { FiSend, FiCheckCircle, FiMapPin, FiPhone, FiMail, FiClock } from "react-icons/fi";
+import {
+  FiSend,
+  FiCheckCircle,
+  FiMapPin,
+  FiPhone,
+  FiMail,
+  FiClock,
+} from "react-icons/fi";
 import { PageHero } from "@/components/page-hero";
 import { site } from "@/lib/site";
 
@@ -62,7 +69,9 @@ export default function ContactPage() {
                 <Icon className="text-xl" />
               </span>
               <div>
-                <p className="font-heading text-sm font-bold text-navy">{label}</p>
+                <p className="font-heading text-sm font-bold text-navy">
+                  {label}
+                </p>
                 <p className="text-sm text-slate-500">{value}</p>
               </div>
             </div>
@@ -90,28 +99,71 @@ export default function ContactPage() {
                   {error}
                 </div>
               )}
-              <form onSubmit={submit} className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <form
+                onSubmit={submit}
+                className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2"
+              >
                 <label className="block">
-                  <span className="mb-1 block text-sm font-medium text-navy">Nom *</span>
-                  <input required value={form.name} onChange={set("name")} className={field} />
+                  <span className="mb-1 block text-sm font-medium text-navy">
+                    Nom *
+                  </span>
+                  <input
+                    required
+                    value={form.name}
+                    onChange={set("name")}
+                    className={field}
+                  />
                 </label>
                 <label className="block">
-                  <span className="mb-1 block text-sm font-medium text-navy">Email *</span>
-                  <input type="email" required value={form.email} onChange={set("email")} className={field} />
+                  <span className="mb-1 block text-sm font-medium text-navy">
+                    Email *
+                  </span>
+                  <input
+                    type="email"
+                    required
+                    value={form.email}
+                    onChange={set("email")}
+                    className={field}
+                  />
                 </label>
                 <label className="block">
-                  <span className="mb-1 block text-sm font-medium text-navy">Téléphone</span>
-                  <input value={form.phone} onChange={set("phone")} className={field} />
+                  <span className="mb-1 block text-sm font-medium text-navy">
+                    Téléphone
+                  </span>
+                  <input
+                    value={form.phone}
+                    onChange={set("phone")}
+                    className={field}
+                  />
                 </label>
                 <label className="block">
-                  <span className="mb-1 block text-sm font-medium text-navy">Sujet *</span>
-                  <input required value={form.subject} onChange={set("subject")} className={field} />
+                  <span className="mb-1 block text-sm font-medium text-navy">
+                    Sujet *
+                  </span>
+                  <input
+                    required
+                    value={form.subject}
+                    onChange={set("subject")}
+                    className={field}
+                  />
                 </label>
                 <label className="block sm:col-span-2">
-                  <span className="mb-1 block text-sm font-medium text-navy">Message *</span>
-                  <textarea required rows={5} value={form.message} onChange={set("message")} className={field} />
+                  <span className="mb-1 block text-sm font-medium text-navy">
+                    Message *
+                  </span>
+                  <textarea
+                    required
+                    rows={5}
+                    value={form.message}
+                    onChange={set("message")}
+                    className={field}
+                  />
                 </label>
-                <button type="submit" disabled={loading} className="btn-orange sm:col-span-2">
+                <button
+                  type="submit"
+                  disabled={loading}
+                  className="btn-orange sm:col-span-2"
+                >
                   {loading ? "Envoi..." : "Envoyer le message"} <FiSend />
                 </button>
               </form>

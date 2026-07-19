@@ -7,7 +7,12 @@ import { FiSave } from "react-icons/fi";
 export function ProfileForm({
   user,
 }: {
-  user: { name: string; email: string; phone: string | null; company: string | null };
+  user: {
+    name: string;
+    email: string;
+    phone: string | null;
+    company: string | null;
+  };
 }) {
   const router = useRouter();
   const [form, setForm] = useState({
@@ -52,24 +57,40 @@ export function ProfileForm({
         </div>
       )}
       {error && (
-        <div className="rounded-md bg-red-50 px-4 py-2.5 text-sm text-red-600">{error}</div>
+        <div className="rounded-md bg-red-50 px-4 py-2.5 text-sm text-red-600">
+          {error}
+        </div>
       )}
       <label className="block">
-        <span className="mb-1 block text-sm font-medium text-navy">Nom complet</span>
+        <span className="mb-1 block text-sm font-medium text-navy">
+          Nom complet
+        </span>
         <input value={form.name} onChange={set("name")} className={field} />
       </label>
       <label className="block">
         <span className="mb-1 block text-sm font-medium text-navy">Email</span>
-        <input value={user.email} disabled className={`${field} bg-slate-50 text-slate-400`} />
+        <input
+          value={user.email}
+          disabled
+          className={`${field} bg-slate-50 text-slate-400`}
+        />
       </label>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <label className="block">
-          <span className="mb-1 block text-sm font-medium text-navy">Téléphone</span>
+          <span className="mb-1 block text-sm font-medium text-navy">
+            Téléphone
+          </span>
           <input value={form.phone} onChange={set("phone")} className={field} />
         </label>
         <label className="block">
-          <span className="mb-1 block text-sm font-medium text-navy">Entreprise</span>
-          <input value={form.company} onChange={set("company")} className={field} />
+          <span className="mb-1 block text-sm font-medium text-navy">
+            Entreprise
+          </span>
+          <input
+            value={form.company}
+            onChange={set("company")}
+            className={field}
+          />
         </label>
       </div>
       <label className="block">

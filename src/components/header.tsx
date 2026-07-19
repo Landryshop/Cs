@@ -14,7 +14,12 @@ import {
   FiUser,
   FiArrowRight,
 } from "react-icons/fi";
-import { FaFacebookF, FaLinkedinIn, FaInstagram, FaYoutube } from "react-icons/fa";
+import {
+  FaFacebookF,
+  FaLinkedinIn,
+  FaInstagram,
+  FaYoutube,
+} from "react-icons/fa";
 import { Logo } from "./logo";
 import { navLinks, site } from "@/lib/site";
 import { useCart } from "./cart-context";
@@ -50,16 +55,32 @@ export function Header({ session }: { session: SessionPayload | null }) {
             </span>
           </div>
           <div className="flex items-center gap-3 text-sm">
-            <a href={site.socials.facebook} aria-label="Facebook" className="hover:text-brand-orange">
+            <a
+              href={site.socials.facebook}
+              aria-label="Facebook"
+              className="hover:text-brand-orange"
+            >
               <FaFacebookF />
             </a>
-            <a href={site.socials.linkedin} aria-label="LinkedIn" className="hover:text-brand-orange">
+            <a
+              href={site.socials.linkedin}
+              aria-label="LinkedIn"
+              className="hover:text-brand-orange"
+            >
               <FaLinkedinIn />
             </a>
-            <a href={site.socials.instagram} aria-label="Instagram" className="hover:text-brand-orange">
+            <a
+              href={site.socials.instagram}
+              aria-label="Instagram"
+              className="hover:text-brand-orange"
+            >
               <FaInstagram />
             </a>
-            <a href={site.socials.youtube} aria-label="YouTube" className="hover:text-brand-orange">
+            <a
+              href={site.socials.youtube}
+              aria-label="YouTube"
+              className="hover:text-brand-orange"
+            >
               <FaYoutube />
             </a>
           </div>

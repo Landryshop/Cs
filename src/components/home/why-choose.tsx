@@ -47,7 +47,9 @@ export function WhyChoose() {
               <span className="flex h-14 w-14 items-center justify-center rounded-full bg-navy-950 text-2xl text-brand-orange">
                 <Icon />
               </span>
-              <h3 className="font-heading text-sm font-bold text-navy">{title}</h3>
+              <h3 className="font-heading text-sm font-bold text-navy">
+                {title}
+              </h3>
               <p className="text-sm text-slate-500">{text}</p>
             </div>
           ))}

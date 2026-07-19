@@ -40,7 +40,10 @@ export function ProductManager({
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [editing, setEditing] = useState<string | null>(null);
-  const [form, setForm] = useState<typeof empty>({ ...empty, categoryId: categories[0]?.id ?? "" });
+  const [form, setForm] = useState<typeof empty>({
+    ...empty,
+    categoryId: categories[0]?.id ?? "",
+  });
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const [query, setQuery] = useState("");
@@ -76,7 +79,9 @@ export function ProductManager({
     e.preventDefault();
     setLoading(true);
     setError("");
-    const url = editing ? `/api/staff/products/${editing}` : "/api/staff/products";
+    const url = editing
+      ? `/api/staff/products/${editing}`
+      : "/api/staff/products";
     const res = await fetch(url, {
       method: editing ? "PATCH" : "POST",
       headers: { "Content-Type": "application/json" },
@@ -133,7 +138,9 @@ export function ProductManager({
               <tr key={p.id} className="border-b border-slate-50">
                 <td className="p-4">
                   <p className="font-semibold text-navy">{p.name}</p>
-                  {p.brand && <p className="text-xs text-slate-400">{p.brand}</p>}
+                  {p.brand && (
+                    <p className="text-xs text-slate-400">{p.brand}</p>
+                  )}
                 </td>
                 <td className="p-4 text-slate-500">{p.category.name}</td>
                 <td className="p-4 font-semibold">{formatPrice(p.price)}</td>
@@ -183,7 +190,10 @@ export function ProductManager({
 
       {open && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-          <div className="absolute inset-0 bg-black/50" onClick={() => setOpen(false)} />
+          <div
+            className="absolute inset-0 bg-black/50"
+            onClick={() => setOpen(false)}
+          />
           <div className="relative z-10 w-full max-w-lg rounded-2xl bg-white p-6 shadow-xl">
             <div className="mb-4 flex items-center justify-between">
               <h3 className="font-heading text-lg font-bold text-navy">
@@ -200,7 +210,9 @@ export function ProductManager({
             )}
             <form onSubmit={submit} className="grid grid-cols-2 gap-4">
               <label className="col-span-2 block">
-                <span className="mb-1 block text-sm font-medium text-navy">Nom *</span>
+                <span className="mb-1 block text-sm font-medium text-navy">
+                  Nom *
+                </span>
                 <input
                   required
                   value={form.name}
@@ -209,16 +221,22 @@ export function ProductManager({
                 />
               </label>
               <label className="col-span-2 block">
-                <span className="mb-1 block text-sm font-medium text-navy">Description</span>
+                <span className="mb-1 block text-sm font-medium text-navy">
+                  Description
+                </span>
                 <textarea
                   rows={3}
                   value={form.description}
-                  onChange={(e) => setForm({ ...form, description: e.target.value })}
+                  onChange={(e) =>
+                    setForm({ ...form, description: e.target.value })
+                  }
                   className={field}
                 />
               </label>
               <label className="block">
-                <span className="mb-1 block text-sm font-medium text-navy">Prix (USD) *</span>
+                <span className="mb-1 block text-sm font-medium text-navy">
+                  Prix (USD) *
+                </span>
                 <input
                   required
                   type="number"
@@ -229,7 +247,9 @@ export function ProductManager({
                 />
               </label>
               <label className="block">
-                <span className="mb-1 block text-sm font-medium text-navy">Stock</span>
+                <span className="mb-1 block text-sm font-medium text-navy">
+                  Stock
+                </span>
                 <input
                   type="number"
                   value={form.stock}
@@ -238,10 +258,14 @@ export function ProductManager({
                 />
               </label>
               <label className="block">
-                <span className="mb-1 block text-sm font-medium text-navy">Catégorie *</span>
+                <span className="mb-1 block text-sm font-medium text-navy">
+                  Catégorie *
+                </span>
                 <select
                   value={form.categoryId}
-                  onChange={(e) => setForm({ ...form, categoryId: e.target.value })}
+                  onChange={(e) =>
+                    setForm({ ...form, categoryId: e.target.value })
+                  }
                   className={field}
                 >
                   {categories.map((c) => (
@@ -252,7 +276,9 @@ export function ProductManager({
                 </select>
               </label>
               <label className="block">
-                <span className="mb-1 block text-sm font-medium text-navy">Marque</span>
+                <span className="mb-1 block text-sm font-medium text-navy">
+                  Marque
+                </span>
                 <input
                   value={form.brand}
                   onChange={(e) => setForm({ ...form, brand: e.target.value })}
@@ -260,7 +286,9 @@ export function ProductManager({
                 />
               </label>
               <label className="col-span-2 block">
-                <span className="mb-1 block text-sm font-medium text-navy">Image (URL)</span>
+                <span className="mb-1 block text-sm font-medium text-navy">
+                  Image (URL)
+                </span>
                 <input
                   value={form.image}
                   onChange={(e) => setForm({ ...form, image: e.target.value })}
@@ -272,7 +300,9 @@ export function ProductManager({
                 <input
                   type="checkbox"
                   checked={form.featured}
-                  onChange={(e) => setForm({ ...form, featured: e.target.checked })}
+                  onChange={(e) =>
+                    setForm({ ...form, featured: e.target.checked })
+                  }
                 />
                 Produit mis en avant
               </label>

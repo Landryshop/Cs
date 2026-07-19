@@ -7,7 +7,13 @@ import { useCart } from "./cart-context";
 export function AddToCart({
   product,
 }: {
-  product: { id: string; name: string; price: number; image?: string | null; stock: number };
+  product: {
+    id: string;
+    name: string;
+    price: number;
+    image?: string | null;
+    stock: number;
+  };
 }) {
   const { addItem } = useCart();
   const [qty, setQty] = useState(1);
@@ -16,7 +22,12 @@ export function AddToCart({
 
   function add() {
     addItem(
-      { id: product.id, name: product.name, price: product.price, image: product.image },
+      {
+        id: product.id,
+        name: product.name,
+        price: product.price,
+        image: product.image,
+      },
       qty
     );
     setAdded(true);
@@ -42,7 +53,11 @@ export function AddToCart({
           <FiPlus />
         </button>
       </div>
-      <button onClick={add} disabled={out} className="btn-orange disabled:bg-slate-300">
+      <button
+        onClick={add}
+        disabled={out}
+        className="btn-orange disabled:bg-slate-300"
+      >
         {added ? (
           <>
             Ajouté <FiCheck />

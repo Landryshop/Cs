@@ -11,10 +11,19 @@ async function requireStaff() {
 
 export async function POST(req: Request) {
   const session = await requireStaff();
-  if (!session) return NextResponse.json({ error: "Non autorisé." }, { status: 403 });
+  if (!session)
+    return NextResponse.json({ error: "Non autorisé." }, { status: 403 });
 
-  const { name, description, price, stock, categoryId, brand, image, featured } =
-    await req.json();
+  const {
+    name,
+    description,
+    price,
+    stock,
+    categoryId,
+    brand,
+    image,
+    featured,
+  } = await req.json();
 
   if (!name || !categoryId || price == null) {
     return NextResponse.json(

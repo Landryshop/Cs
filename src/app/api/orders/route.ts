@@ -9,7 +9,10 @@ function reference() {
 export async function POST(req: Request) {
   const session = await getSession();
   if (!session) {
-    return NextResponse.json({ error: "Vous devez être connecté." }, { status: 401 });
+    return NextResponse.json(
+      { error: "Vous devez être connecté." },
+      { status: 401 }
+    );
   }
 
   const { items } = (await req.json()) as {

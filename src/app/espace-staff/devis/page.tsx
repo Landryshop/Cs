@@ -15,7 +15,9 @@ export default async function StaffQuotesPage() {
         subtitle="Traitez les demandes de devis des clients et prospects."
       />
       {quotes.length === 0 ? (
-        <div className="card p-10 text-center text-slate-500">Aucune demande de devis.</div>
+        <div className="card p-10 text-center text-slate-500">
+          Aucune demande de devis.
+        </div>
       ) : (
         <div className="space-y-4">
           {quotes.map((q) => (
@@ -34,7 +36,9 @@ export default async function StaffQuotesPage() {
               </div>
               <p className="mt-3 text-sm text-slate-600">{q.details}</p>
               {q.budget && (
-                <p className="mt-2 text-xs text-slate-400">Budget estimé : {q.budget}</p>
+                <p className="mt-2 text-xs text-slate-400">
+                  Budget estimé : {q.budget}
+                </p>
               )}
             </div>
           ))}

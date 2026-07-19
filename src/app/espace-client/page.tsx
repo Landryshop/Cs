@@ -1,5 +1,10 @@
 import Link from "next/link";
-import { FiShoppingBag, FiFileText, FiDollarSign, FiArrowRight } from "react-icons/fi";
+import {
+  FiShoppingBag,
+  FiFileText,
+  FiDollarSign,
+  FiArrowRight,
+} from "react-icons/fi";
 import { getSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { DashHeader, StatCard, StatusBadge } from "@/components/dashboard/ui";
@@ -23,7 +28,9 @@ export default async function ClientDashboard() {
     }),
   ]);
 
-  const ordersCount = await prisma.order.count({ where: { userId: session.id } });
+  const ordersCount = await prisma.order.count({
+    where: { userId: session.id },
+  });
 
   return (
     <>
@@ -33,8 +40,18 @@ export default async function ClientDashboard() {
       />
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <StatCard icon={FiShoppingBag} label="Commandes" value={ordersCount} accent="blue" />
-        <StatCard icon={FiFileText} label="Devis demandés" value={quotesCount} accent="orange" />
+        <StatCard
+          icon={FiShoppingBag}
+          label="Commandes"
+          value={ordersCount}
+          accent="blue"
+        />
+        <StatCard
+          icon={FiFileText}
+          label="Devis demandés"
+          value={quotesCount}
+          accent="orange"
+        />
         <StatCard
           icon={FiDollarSign}
           label="Total dépensé"
@@ -77,10 +94,16 @@ export default async function ClientDashboard() {
               <tbody>
                 {orders.map((o) => (
                   <tr key={o.id} className="border-b border-slate-50">
-                    <td className="py-3 font-semibold text-navy">{o.reference}</td>
-                    <td className="py-3 text-slate-500">{formatDate(o.createdAt)}</td>
+                    <td className="py-3 font-semibold text-navy">
+                      {o.reference}
+                    </td>
+                    <td className="py-3 text-slate-500">
+                      {formatDate(o.createdAt)}
+                    </td>
                     <td className="py-3 text-slate-500">{o.items.length}</td>
-                    <td className="py-3 font-semibold">{formatPrice(o.total)}</td>
+                    <td className="py-3 font-semibold">
+                      {formatPrice(o.total)}
+                    </td>
                     <td className="py-3">
                       <StatusBadge status={o.status} />
                     </td>

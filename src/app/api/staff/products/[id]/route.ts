@@ -13,7 +13,8 @@ export async function PATCH(
   { params }: { params: { id: string } }
 ) {
   const session = await requireStaff();
-  if (!session) return NextResponse.json({ error: "Non autorisé." }, { status: 403 });
+  if (!session)
+    return NextResponse.json({ error: "Non autorisé." }, { status: 403 });
 
   const body = await req.json();
   const data: Record<string, unknown> = {};
@@ -39,14 +40,17 @@ export async function DELETE(
   { params }: { params: { id: string } }
 ) {
   const session = await requireStaff();
-  if (!session) return NextResponse.json({ error: "Non autorisé." }, { status: 403 });
+  if (!session)
+    return NextResponse.json({ error: "Non autorisé." }, { status: 403 });
 
   const orderItems = await prisma.orderItem.count({
     where: { productId: params.id },
   });
   if (orderItems > 0) {
     return NextResponse.json(
-      { error: "Impossible de supprimer : ce produit est lié à des commandes." },
+      {
+        error: "Impossible de supprimer : ce produit est lié à des commandes.",
+      },
       { status: 400 }
     );
   }

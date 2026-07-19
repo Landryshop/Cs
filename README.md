@@ -46,22 +46,22 @@ Le site est disponible sur http://localhost:3000
 
 ## Comptes de démonstration
 
-| Rôle   | Email            | Mot de passe |
-| ------ | ---------------- | ------------ |
-| Client | client@demo.cs   | demo1234     |
-| Staff  | staff@demo.cs    | demo1234     |
-| Admin  | admin@demo.cs    | demo1234     |
+| Rôle   | Email          | Mot de passe |
+| ------ | -------------- | ------------ |
+| Client | client@demo.cs | demo1234     |
+| Staff  | staff@demo.cs  | demo1234     |
+| Admin  | admin@demo.cs  | demo1234     |
 
 ## Scripts
 
-| Commande           | Description                                  |
-| ------------------ | -------------------------------------------- |
-| `npm run dev`      | Serveur de développement                     |
-| `npm run build`    | Build de production                          |
-| `npm run start`    | Serveur de production                        |
-| `npm run lint`     | Analyse ESLint                               |
-| `npm run db:seed`  | Insère les données de démonstration          |
-| `npm run db:reset` | Réinitialise la base puis relance le seed    |
+| Commande           | Description                               |
+| ------------------ | ----------------------------------------- |
+| `npm run dev`      | Serveur de développement                  |
+| `npm run build`    | Build de production                       |
+| `npm run start`    | Serveur de production                     |
+| `npm run lint`     | Analyse ESLint                            |
+| `npm run db:seed`  | Insère les données de démonstration       |
+| `npm run db:reset` | Réinitialise la base puis relance le seed |
 
 ## Structure
 

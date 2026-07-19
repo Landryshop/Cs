@@ -45,7 +45,9 @@ export default async function ClientInvoicesPage() {
                   <td className="p-4 font-semibold text-navy">
                     FA-{o.reference.replace("CMD-", "")}
                   </td>
-                  <td className="p-4 text-slate-500">{formatDate(o.createdAt)}</td>
+                  <td className="p-4 text-slate-500">
+                    {formatDate(o.createdAt)}
+                  </td>
                   <td className="p-4 font-semibold">{formatPrice(o.total)}</td>
                   <td className="p-4">
                     <StatusBadge status={o.status} />

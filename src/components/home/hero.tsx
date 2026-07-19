@@ -43,8 +43,8 @@ export function Hero() {
             <span className="text-brand-orange">DIGITALE</span> ET BIEN PLUS
           </h1>
           <p className="mt-5 max-w-xl text-slate-300">
-            Des solutions innovantes et intégrées pour accompagner les entreprises,
-            organisations et particuliers vers le succès.
+            Des solutions innovantes et intégrées pour accompagner les
+            entreprises, organisations et particuliers vers le succès.
           </p>
           <div className="mt-8 flex flex-wrap gap-4">
             <Link href="/services" className="btn-orange">
@@ -95,7 +95,8 @@ export function Hero() {
             <span className="ml-1 h-2 w-2 rounded-full bg-green-400" />
           </button>
           <p className="mt-3 text-center text-[11px] text-slate-500">
-            Chatbot propulsé par <span className="text-brand-orange">CS AI</span>
+            Chatbot propulsé par{" "}
+            <span className="text-brand-orange">CS AI</span>
           </p>
         </div>
       </div>

@@ -17,7 +17,10 @@ export async function POST(req: Request) {
   const targetUserId = isStaff ? userId : session.id;
 
   if (!targetUserId) {
-    return NextResponse.json({ error: "Destinataire manquant." }, { status: 400 });
+    return NextResponse.json(
+      { error: "Destinataire manquant." },
+      { status: 400 }
+    );
   }
 
   const message = await prisma.message.create({
