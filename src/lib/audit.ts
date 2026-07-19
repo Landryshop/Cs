@@ -17,7 +17,9 @@ export type AuditAction =
   | "order.status_update"
   | "quote.status_update"
   | "profile.update"
-  | "settings.update";
+  | "settings.update"
+  | "delivery.create"
+  | "delivery.update";
 
 type AuditContext = {
   userId?: string | null;
