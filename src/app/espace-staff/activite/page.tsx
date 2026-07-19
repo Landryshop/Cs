@@ -21,6 +21,13 @@ const actionLabels: Record<string, string> = {
   "order.status_update": "Statut de commande modifié",
   "quote.status_update": "Statut de devis modifié",
   "profile.update": "Profil mis à jour",
+  "settings.update": "Paramètres du site modifiés",
+  "delivery.create": "Livraison créée",
+  "delivery.update": "Livraison mise à jour",
+  "export.orders": "Export des commandes",
+  "export.products": "Export des produits",
+  "export.quotes": "Export des devis",
+  "report.view": "Consultation du rapport",
 };
 
 function label(action: string): string {

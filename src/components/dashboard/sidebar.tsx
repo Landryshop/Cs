@@ -20,6 +20,7 @@ import {
   FiSettings,
   FiTruck,
   FiBarChart2,
+  FiDownload,
 } from "react-icons/fi";
 import type { IconType } from "react-icons";
 import { Logo } from "@/components/logo";
@@ -37,6 +38,7 @@ const iconMap: Record<string, IconType> = {
   settings: FiSettings,
   truck: FiTruck,
   chart: FiBarChart2,
+  download: FiDownload,
 };
 
 export type NavItem = {
