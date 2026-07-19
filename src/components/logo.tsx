@@ -3,11 +3,30 @@ import Link from "next/link";
 export function Logo({
   variant = "dark",
   className = "",
+  logoUrl,
+  name,
 }: {
   variant?: "dark" | "light";
   className?: string;
+  logoUrl?: string | null;
+  name?: string | null;
 }) {
   const textColor = variant === "light" ? "text-white" : "text-navy";
+
+  if (logoUrl) {
+    return (
+      <Link href="/" className={`flex items-center gap-2 ${className}`}>
+        {/* Custom uploaded logo; dimensions unknown, use auto width. */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={logoUrl}
+          alt={name || "Logo"}
+          className="h-11 w-auto object-contain"
+        />
+      </Link>
+    );
+  }
+
   return (
     <Link href="/" className={`flex items-center gap-2 ${className}`}>
       <LogoMark className="h-11 w-11" />
@@ -15,7 +34,7 @@ export function Logo({
         <div
           className={`font-heading text-lg font-extrabold tracking-tight ${textColor}`}
         >
-          COMPUTING
+          {name || "COMPUTING"}
         </div>
         <div className="font-heading text-[11px] font-semibold tracking-[0.25em]">
           <span className="text-brand-light">SERVICES </span>

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Poppins } from "next/font/google";
 import "./globals.css";
-import { site } from "@/lib/site";
+import { getSiteSettings } from "@/lib/settings";
 import { CartProvider } from "@/components/cart-context";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
@@ -11,13 +11,17 @@ const poppins = Poppins({
   variable: "--font-poppins",
 });
 
-export const metadata: Metadata = {
-  title: {
-    default: `${site.legalName} — ${site.tagline}`,
-    template: `%s | ${site.name}`,
-  },
-  description: site.description,
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const settings = await getSiteSettings();
+  return {
+    title: {
+      default: `${settings.legalName} — ${settings.tagline}`,
+      template: `%s | ${settings.name}`,
+    },
+    description: settings.description,
+    ...(settings.faviconUrl ? { icons: { icon: settings.faviconUrl } } : {}),
+  };
+}
 
 export default function RootLayout({
   children,

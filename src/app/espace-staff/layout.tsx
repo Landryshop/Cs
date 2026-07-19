@@ -13,6 +13,11 @@ const items: NavItem[] = [
 
 const adminItems: NavItem[] = [
   {
+    label: "Paramètres du site",
+    href: "/espace-staff/parametres",
+    icon: "settings",
+  },
+  {
     label: "Journal d'activité",
     href: "/espace-staff/activite",
     icon: "activity",

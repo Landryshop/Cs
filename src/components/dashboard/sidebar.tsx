@@ -17,6 +17,7 @@ import {
   FiBox,
   FiUsers,
   FiActivity,
+  FiSettings,
 } from "react-icons/fi";
 import type { IconType } from "react-icons";
 import { Logo } from "@/components/logo";
@@ -31,6 +32,7 @@ const iconMap: Record<string, IconType> = {
   box: FiBox,
   users: FiUsers,
   activity: FiActivity,
+  settings: FiSettings,
 };
 
 export type NavItem = {

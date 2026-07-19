@@ -16,7 +16,8 @@ export type AuditAction =
   | "product.delete"
   | "order.status_update"
   | "quote.status_update"
-  | "profile.update";
+  | "profile.update"
+  | "settings.update";
 
 type AuditContext = {
   userId?: string | null;
