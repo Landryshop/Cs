@@ -39,9 +39,10 @@ model User {
   role      Role     @default(CLIENT)
   createdAt DateTime @default(now())
 
-  orders   Order[]
-  quotes   Quote[]
-  messages Message[]
+  orders        Order[]
+  quotes        Quote[]
+  messages      Message[]
+  refreshTokens RefreshToken[]
 }
 
 model Category {
@@ -164,6 +165,19 @@ model Contact {
   subject   String
   message   String
   createdAt DateTime @default(now())
+}
+
+model RefreshToken {
+  id           String    @id @default(cuid())
+  tokenHash    String    @unique
+  userId       String
+  user         User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt    DateTime
+  revokedAt    DateTime?
+  replacedById String?   @unique
+  createdAt    DateTime  @default(now())
+
+  @@index([userId])
 }
 
 model AuditLog {

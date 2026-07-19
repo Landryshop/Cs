@@ -7,6 +7,8 @@ export type AuditAction =
   | "auth.register"
   | "auth.logout"
   | "auth.rate_limited"
+  | "auth.token.refresh"
+  | "auth.token.reuse_detected"
   | "order.create"
   | "quote.create"
   | "product.create"
