@@ -3,6 +3,8 @@ import { prisma } from "@/lib/prisma";
 import { getSession } from "@/lib/auth";
 import { apiError, handleUnexpectedError } from "@/lib/api";
 import { orderSchema, parseBody } from "@/lib/validation";
+import { getClientIp } from "@/lib/rate-limit";
+import { logAudit } from "@/lib/audit";
 
 function reference() {
   return "CMD-" + Date.now().toString(36).toUpperCase();
@@ -67,6 +69,12 @@ export async function POST(req: Request) {
         });
       }
       return created;
+    });
+
+    await logAudit("order.create", {
+      userId: session.id,
+      ip: getClientIp(req),
+      metadata: { reference: order.reference, total },
     });
 
     return NextResponse.json({ ok: true, reference: order.reference });

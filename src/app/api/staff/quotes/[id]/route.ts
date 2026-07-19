@@ -3,6 +3,8 @@ import { prisma } from "@/lib/prisma";
 import { requireStaff } from "@/lib/auth";
 import { apiError, handleUnexpectedError } from "@/lib/api";
 import { parseBody, quoteStatusSchema } from "@/lib/validation";
+import { logAudit } from "@/lib/audit";
+import { getClientIp } from "@/lib/rate-limit";
 
 export async function PATCH(
   req: Request,
@@ -17,6 +19,12 @@ export async function PATCH(
     await prisma.quote.update({
       where: { id: params.id },
       data: { status },
+    });
+
+    await logAudit("quote.status_update", {
+      userId: session.id,
+      ip: getClientIp(req),
+      metadata: { quoteId: params.id, status },
     });
 
     return NextResponse.json({ ok: true });

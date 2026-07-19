@@ -3,6 +3,8 @@ import { prisma } from "@/lib/prisma";
 import { getSession, hashPassword, createSession } from "@/lib/auth";
 import { apiError, handleUnexpectedError } from "@/lib/api";
 import { parseBody, profileSchema } from "@/lib/validation";
+import { getClientIp } from "@/lib/rate-limit";
+import { logAudit } from "@/lib/audit";
 
 export async function PATCH(req: Request) {
   try {
@@ -39,6 +41,12 @@ export async function PATCH(req: Request) {
       name: user.name,
       email: user.email,
       role: user.role,
+    });
+
+    await logAudit("profile.update", {
+      userId: user.id,
+      ip: getClientIp(req),
+      metadata: { passwordChanged: Boolean(password) },
     });
 
     return NextResponse.json({ ok: true });

@@ -2,11 +2,23 @@ import { NextResponse } from "next/server";
 import { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { createSession, hashPassword } from "@/lib/auth";
-import { apiError, handleUnexpectedError } from "@/lib/api";
+import { apiError, handleUnexpectedError, tooManyRequests } from "@/lib/api";
 import { parseBody, registerSchema } from "@/lib/validation";
+import { getClientIp, rateLimit } from "@/lib/rate-limit";
+import { logAudit } from "@/lib/audit";
 
 export async function POST(req: Request) {
   try {
+    const ip = getClientIp(req);
+    const limited = rateLimit(`register:${ip}`, 5, 60 * 60_000);
+    if (!limited.ok) {
+      await logAudit("auth.rate_limited", {
+        ip,
+        metadata: { route: "register" },
+      });
+      return tooManyRequests(limited.retryAfter);
+    }
+
     const { name, email, password, phone, company } = await parseBody(
       req,
       registerSchema
@@ -40,6 +52,8 @@ export async function POST(req: Request) {
       email: user.email,
       role: user.role,
     });
+
+    await logAudit("auth.register", { userId: user.id, ip });
 
     return NextResponse.json({ ok: true, role: user.role });
   } catch (error) {

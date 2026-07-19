@@ -3,6 +3,8 @@ import { prisma } from "@/lib/prisma";
 import { requireStaff } from "@/lib/auth";
 import { apiError, handleUnexpectedError } from "@/lib/api";
 import { parseBody, productUpdateSchema } from "@/lib/validation";
+import { logAudit } from "@/lib/audit";
+import { getClientIp } from "@/lib/rate-limit";
 import type { Prisma } from "@prisma/client";
 
 export async function PATCH(
@@ -30,6 +32,12 @@ export async function PATCH(
       data,
     });
 
+    await logAudit("product.update", {
+      userId: session.id,
+      ip: getClientIp(req),
+      metadata: { productId: params.id },
+    });
+
     return NextResponse.json({ ok: true, product });
   } catch (error) {
     return handleUnexpectedError("staff/products/[id]:PATCH", error);
@@ -55,6 +63,13 @@ export async function DELETE(
     }
 
     await prisma.product.delete({ where: { id: params.id } });
+
+    await logAudit("product.delete", {
+      userId: session.id,
+      ip: getClientIp(_req),
+      metadata: { productId: params.id },
+    });
+
     return NextResponse.json({ ok: true });
   } catch (error) {
     return handleUnexpectedError("staff/products/[id]:DELETE", error);
