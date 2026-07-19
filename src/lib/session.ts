@@ -1,8 +1,20 @@
 import { SignJWT, jwtVerify } from "jose";
 
-const secret = new TextEncoder().encode(
-  process.env.AUTH_SECRET || "computing-services-dev-secret-change-me"
-);
+function resolveSecret(): string {
+  const value = process.env.AUTH_SECRET;
+  if (value && value.length > 0) return value;
+  if (process.env.NODE_ENV === "production") {
+    throw new Error(
+      "AUTH_SECRET est requis en production pour signer les sessions."
+    );
+  }
+  console.warn(
+    "[auth] AUTH_SECRET manquant : utilisation d'un secret de développement non sécurisé."
+  );
+  return "computing-services-dev-secret-change-me";
+}
+
+const secret = new TextEncoder().encode(resolveSecret());
 
 export const SESSION_COOKIE = "cs_session";
 

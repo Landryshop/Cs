@@ -35,6 +35,13 @@ export async function getSession(): Promise<SessionPayload | null> {
   return verifySession(token);
 }
 
+/** Returns the session only if the user is STAFF or ADMIN, otherwise null. */
+export async function requireStaff(): Promise<SessionPayload | null> {
+  const session = await getSession();
+  if (!session || session.role === "CLIENT") return null;
+  return session;
+}
+
 export async function destroySession() {
   cookies().delete(SESSION_COOKIE);
 }
