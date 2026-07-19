@@ -19,7 +19,7 @@ matériels et services informatiques, espace client, espace staff et gestion de 
 
 - [Next.js 14](https://nextjs.org/) (App Router) + TypeScript
 - [Tailwind CSS](https://tailwindcss.com/)
-- [Prisma ORM](https://www.prisma.io/) + SQLite
+- [Prisma ORM](https://www.prisma.io/) + PostgreSQL
 - Auth maison (JWT via `jose`, hash `bcryptjs`)
 - Icônes `react-icons`
 
@@ -29,8 +29,12 @@ matériels et services informatiques, espace client, espace staff et gestion de 
 # 1. Installer les dépendances
 npm install
 
-# 2. Configurer l'environnement
+# 2. Configurer l'environnement (renseigner DATABASE_URL PostgreSQL)
 cp .env.example .env
+
+# Astuce : PostgreSQL local via Docker
+# docker run -d --name cs-pg -e POSTGRES_USER=cs -e POSTGRES_PASSWORD=cs \
+#   -e POSTGRES_DB=cs -p 5432:5432 postgres:16
 
 # 3. Créer la base et appliquer les migrations
 npx prisma migrate deploy   # ou: npx prisma migrate dev
