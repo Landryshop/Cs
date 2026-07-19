@@ -30,7 +30,10 @@ export const navLinks = [
       { label: "Imprimerie", href: "/services/imprimerie" },
       { label: "Immobilier", href: "/services/immobilier" },
       { label: "Papeterie & Mobilier", href: "/services/papeterie-mobilier" },
-      { label: "Conseil & Accompagnement", href: "/services/conseil-accompagnement" },
+      {
+        label: "Conseil & Accompagnement",
+        href: "/services/conseil-accompagnement",
+      },
       { label: "Solutions Digitales", href: "/services/solutions-digitales" },
     ],
   },

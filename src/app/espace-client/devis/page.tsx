@@ -39,7 +39,9 @@ export default async function ClientQuotesPage() {
             <div key={q.id} className="card p-5">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <p className="font-heading font-bold text-navy">{q.reference}</p>
+                  <p className="font-heading font-bold text-navy">
+                    {q.reference}
+                  </p>
                   <p className="text-xs text-slate-500">
                     {q.service} — {formatDate(q.createdAt)}
                   </p>
@@ -48,7 +50,9 @@ export default async function ClientQuotesPage() {
               </div>
               <p className="mt-3 text-sm text-slate-600">{q.details}</p>
               {q.budget && (
-                <p className="mt-2 text-xs text-slate-400">Budget estimé : {q.budget}</p>
+                <p className="mt-2 text-xs text-slate-400">
+                  Budget estimé : {q.budget}
+                </p>
               )}
             </div>
           ))}

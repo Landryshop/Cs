@@ -46,9 +46,15 @@ export default async function ProductPage({
           <div className="card flex aspect-square items-center justify-center overflow-hidden bg-gradient-to-br from-navy-50 to-slate-100">
             {product.image ? (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={product.image} alt={product.name} className="h-full w-full object-cover" />
+              <img
+                src={product.image}
+                alt={product.name}
+                className="h-full w-full object-cover"
+              />
             ) : (
-              <span className="font-heading text-7xl font-extrabold text-navy/20">CS</span>
+              <span className="font-heading text-7xl font-extrabold text-navy/20">
+                CS
+              </span>
             )}
           </div>
 
@@ -60,7 +66,9 @@ export default async function ProductPage({
               {product.name}
             </h1>
             {product.brand && (
-              <p className="mt-1 text-sm text-slate-500">Marque : {product.brand}</p>
+              <p className="mt-1 text-sm text-slate-500">
+                Marque : {product.brand}
+              </p>
             )}
             <p className="mt-4 font-heading text-3xl font-extrabold text-navy">
               {formatPrice(product.price)}
@@ -74,7 +82,9 @@ export default async function ProductPage({
                 <span className="text-red-500">Rupture de stock</span>
               )}
             </p>
-            <p className="mt-5 leading-relaxed text-slate-600">{product.description}</p>
+            <p className="mt-5 leading-relaxed text-slate-600">
+              {product.description}
+            </p>
 
             <div className="mt-8">
               <AddToCart product={product} />

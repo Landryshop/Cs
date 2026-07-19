@@ -12,7 +12,10 @@ export default async function ClientProfilePage() {
 
   return (
     <>
-      <DashHeader title="Mon profil" subtitle="Gérez vos informations personnelles." />
+      <DashHeader
+        title="Mon profil"
+        subtitle="Gérez vos informations personnelles."
+      />
       <div className="max-w-2xl">
         <ProfileForm
           user={{

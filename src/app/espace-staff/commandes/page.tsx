@@ -16,14 +16,18 @@ export default async function StaffOrdersPage() {
         subtitle="Gérez et mettez à jour le statut des commandes."
       />
       {orders.length === 0 ? (
-        <div className="card p-10 text-center text-slate-500">Aucune commande.</div>
+        <div className="card p-10 text-center text-slate-500">
+          Aucune commande.
+        </div>
       ) : (
         <div className="space-y-4">
           {orders.map((o) => (
             <div key={o.id} className="card p-5">
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
                 <div>
-                  <p className="font-heading font-bold text-navy">{o.reference}</p>
+                  <p className="font-heading font-bold text-navy">
+                    {o.reference}
+                  </p>
                   <p className="text-xs text-slate-500">
                     {o.user.name} — {o.user.email} — {formatDate(o.createdAt)}
                   </p>
@@ -32,7 +36,10 @@ export default async function StaffOrdersPage() {
               </div>
               <div className="mt-4 divide-y divide-slate-50">
                 {o.items.map((it) => (
-                  <div key={it.id} className="flex items-center justify-between py-2 text-sm">
+                  <div
+                    key={it.id}
+                    className="flex items-center justify-between py-2 text-sm"
+                  >
                     <span>
                       {it.product.name}{" "}
                       <span className="text-slate-400">× {it.quantity}</span>

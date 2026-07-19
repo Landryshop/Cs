@@ -25,7 +25,9 @@ export function Testimonials({
 
   return (
     <div className="rounded-2xl bg-navy-950 p-6 text-white">
-      <span className="font-heading text-5xl leading-none text-brand-orange">&ldquo;</span>
+      <span className="font-heading text-5xl leading-none text-brand-orange">
+        &ldquo;
+      </span>
       <p className="mt-2 min-h-[96px] text-sm leading-relaxed text-slate-200">
         {t.content}
       </p>

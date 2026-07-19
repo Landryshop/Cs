@@ -17,8 +17,12 @@ export function PageHero({
         style={{ backgroundImage: "url('/images/hero-building.svg')" }}
       />
       <div className="relative container-cs py-14">
-        <h1 className="font-heading text-3xl font-extrabold sm:text-4xl">{title}</h1>
-        {subtitle && <p className="mt-3 max-w-2xl text-slate-300">{subtitle}</p>}
+        <h1 className="font-heading text-3xl font-extrabold sm:text-4xl">
+          {title}
+        </h1>
+        {subtitle && (
+          <p className="mt-3 max-w-2xl text-slate-300">{subtitle}</p>
+        )}
         <nav className="mt-4 flex items-center gap-1 text-sm text-slate-400">
           <Link href="/" className="hover:text-brand-orange">
             Accueil

@@ -23,7 +23,8 @@ export const services: ServiceItem[] = [
     slug: "informatique-it",
     title: "Informatique & IT",
     icon: FiMonitor,
-    short: "Développement web, ERP, CRM, cybersécurité, réseaux, cloud & infogérance.",
+    short:
+      "Développement web, ERP, CRM, cybersécurité, réseaux, cloud & infogérance.",
     description:
       "Nous concevons et déployons des solutions informatiques sur mesure pour digitaliser et sécuriser votre organisation, du poste de travail au cloud.",
     features: [
@@ -79,7 +80,8 @@ export const services: ServiceItem[] = [
     slug: "immobilier",
     title: "Immobilier",
     icon: FiHome,
-    short: "Terrains, maisons, appartements, bureaux, vente, achat et investissements.",
+    short:
+      "Terrains, maisons, appartements, bureaux, vente, achat et investissements.",
     description:
       "Nous vous accompagnons dans tous vos projets immobiliers, de l'acquisition à la gestion locative et l'investissement.",
     features: [
@@ -121,7 +123,8 @@ export const services: ServiceItem[] = [
     slug: "solutions-digitales",
     title: "Solutions Digitales",
     icon: FiCpu,
-    short: "Applications mobiles, e-commerce, marketing digital & intelligence artificielle.",
+    short:
+      "Applications mobiles, e-commerce, marketing digital & intelligence artificielle.",
     description:
       "Nous créons des expériences digitales innovantes qui accélèrent votre transformation et votre visibilité.",
     features: [

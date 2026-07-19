@@ -18,7 +18,10 @@ export default async function HomePage() {
       <Expertise />
       <StatsBar />
       <WhyChoose />
-      <RealisationsAndTestimonials projects={projects} testimonials={testimonials} />
+      <RealisationsAndTestimonials
+        projects={projects}
+        testimonials={testimonials}
+      />
       <Partners />
     </>
   );

@@ -1,7 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { FiTrash2, FiMinus, FiPlus, FiArrowRight, FiShoppingCart } from "react-icons/fi";
+import {
+  FiTrash2,
+  FiMinus,
+  FiPlus,
+  FiArrowRight,
+  FiShoppingCart,
+} from "react-icons/fi";
 import { useCart } from "@/components/cart-context";
 import { PageHero } from "@/components/page-hero";
 import { formatPrice } from "@/lib/format";
@@ -34,14 +40,24 @@ export default function PanierPage() {
                   <div className="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-navy-50">
                     {item.image ? (
                       // eslint-disable-next-line @next/next/no-img-element
-                      <img src={item.image} alt={item.name} className="h-full w-full object-cover" />
+                      <img
+                        src={item.image}
+                        alt={item.name}
+                        className="h-full w-full object-cover"
+                      />
                     ) : (
-                      <span className="font-heading text-xl font-extrabold text-navy/20">CS</span>
+                      <span className="font-heading text-xl font-extrabold text-navy/20">
+                        CS
+                      </span>
                     )}
                   </div>
                   <div className="flex-1">
-                    <h3 className="font-heading text-sm font-bold text-navy">{item.name}</h3>
-                    <p className="text-sm text-slate-500">{formatPrice(item.price)}</p>
+                    <h3 className="font-heading text-sm font-bold text-navy">
+                      {item.name}
+                    </h3>
+                    <p className="text-sm text-slate-500">
+                      {formatPrice(item.price)}
+                    </p>
                   </div>
                   <div className="flex items-center rounded-md border border-slate-200">
                     <button
@@ -51,7 +67,9 @@ export default function PanierPage() {
                     >
                       <FiMinus />
                     </button>
-                    <span className="w-9 text-center text-sm font-bold">{item.quantity}</span>
+                    <span className="w-9 text-center text-sm font-bold">
+                      {item.quantity}
+                    </span>
                     <button
                       onClick={() => updateQuantity(item.id, item.quantity + 1)}
                       className="flex h-9 w-9 items-center justify-center text-navy hover:text-brand-orange"
@@ -75,7 +93,9 @@ export default function PanierPage() {
             </div>
 
             <div className="card h-fit p-6">
-              <h3 className="font-heading text-lg font-bold text-navy">Récapitulatif</h3>
+              <h3 className="font-heading text-lg font-bold text-navy">
+                Récapitulatif
+              </h3>
               <div className="mt-4 space-y-2 text-sm">
                 <div className="flex justify-between">
                   <span className="text-slate-500">Articles ({count})</span>

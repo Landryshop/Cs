@@ -27,7 +27,10 @@ export default function ServiceDetailPage({
       <PageHero
         title={service.title}
         subtitle={service.short}
-        breadcrumb={[{ label: "Services", href: "/services" }, { label: service.title }]}
+        breadcrumb={[
+          { label: "Services", href: "/services" },
+          { label: service.title },
+        ]}
       />
       <div className="container-cs py-14">
         <div className="grid gap-10 lg:grid-cols-[1.4fr_1fr]">
@@ -38,14 +41,19 @@ export default function ServiceDetailPage({
             <h2 className="mt-6 font-heading text-2xl font-bold text-navy">
               Un service pensé pour votre réussite
             </h2>
-            <p className="mt-3 leading-relaxed text-slate-600">{service.description}</p>
+            <p className="mt-3 leading-relaxed text-slate-600">
+              {service.description}
+            </p>
 
             <h3 className="mt-8 font-heading text-lg font-bold text-navy">
               Ce que nous proposons
             </h3>
             <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
               {service.features.map((f) => (
-                <li key={f} className="flex items-center gap-2 rounded-lg bg-navy-50 p-3 text-sm">
+                <li
+                  key={f}
+                  className="flex items-center gap-2 rounded-lg bg-navy-50 p-3 text-sm"
+                >
                   <FiCheck className="text-brand-orange" /> {f}
                 </li>
               ))}
@@ -53,9 +61,12 @@ export default function ServiceDetailPage({
           </div>
 
           <aside className="h-fit card bg-navy-950 p-6 text-white">
-            <h3 className="font-heading text-lg font-bold">Intéressé par ce service ?</h3>
+            <h3 className="font-heading text-lg font-bold">
+              Intéressé par ce service ?
+            </h3>
             <p className="mt-2 text-sm text-slate-300">
-              Demandez un devis gratuit et personnalisé. Notre équipe vous répond sous 24h.
+              Demandez un devis gratuit et personnalisé. Notre équipe vous
+              répond sous 24h.
             </p>
             <Link href="/devis" className="btn-orange mt-5 w-full">
               Demander un devis <FiArrowRight />
@@ -81,7 +92,9 @@ export default function ServiceDetailPage({
                   <span className="mb-2 flex h-10 w-10 items-center justify-center rounded-lg bg-navy-50 text-brand-blue group-hover:bg-brand-orange group-hover:text-white">
                     <I />
                   </span>
-                  <span className="font-heading text-sm font-bold text-navy">{title}</span>
+                  <span className="font-heading text-sm font-bold text-navy">
+                    {title}
+                  </span>
                 </Link>
               ))}
           </div>

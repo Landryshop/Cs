@@ -37,7 +37,11 @@ export default async function ArticlePage({
           </p>
           <div
             className="mt-6 aspect-video rounded-2xl bg-navy-900 bg-cover bg-center"
-            style={article.image ? { backgroundImage: `url('${article.image}')` } : undefined}
+            style={
+              article.image
+                ? { backgroundImage: `url('${article.image}')` }
+                : undefined
+            }
           />
           <div className="prose prose-slate mt-8 max-w-none">
             {article.content.split("\n\n").map((para, i) => (

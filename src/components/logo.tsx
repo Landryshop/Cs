@@ -12,7 +12,9 @@ export function Logo({
     <Link href="/" className={`flex items-center gap-2 ${className}`}>
       <LogoMark className="h-11 w-11" />
       <div className="leading-none">
-        <div className={`font-heading text-lg font-extrabold tracking-tight ${textColor}`}>
+        <div
+          className={`font-heading text-lg font-extrabold tracking-tight ${textColor}`}
+        >
           COMPUTING
         </div>
         <div className="font-heading text-[11px] font-semibold tracking-[0.25em]">
@@ -37,7 +39,14 @@ export function LogoMark({ className = "h-10 w-10" }: { className?: string }) {
           <stop offset="100%" stopColor="#c7d2e0" />
         </linearGradient>
       </defs>
-      <circle cx="26" cy="32" r="20" fill="none" stroke="#173a6b" strokeWidth="1.5" />
+      <circle
+        cx="26"
+        cy="32"
+        r="20"
+        fill="none"
+        stroke="#173a6b"
+        strokeWidth="1.5"
+      />
       <circle cx="26" cy="32" r="20" fill="#0b1f44" opacity="0.15" />
       <path
         d="M40 22a13 13 0 1 0 0 20"

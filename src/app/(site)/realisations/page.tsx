@@ -5,7 +5,8 @@ import { prisma } from "@/lib/prisma";
 
 export const metadata: Metadata = {
   title: "Nos réalisations",
-  description: "Découvrez nos projets réalisés et les témoignages de nos clients.",
+  description:
+    "Découvrez nos projets réalisés et les témoignages de nos clients.",
 };
 
 export default async function RealisationsPage() {
@@ -27,13 +28,17 @@ export default async function RealisationsPage() {
             <div key={p.id} className="card overflow-hidden">
               <div
                 className="aspect-video bg-navy-900 bg-cover bg-center"
-                style={p.image ? { backgroundImage: `url('${p.image}')` } : undefined}
+                style={
+                  p.image ? { backgroundImage: `url('${p.image}')` } : undefined
+                }
               />
               <div className="p-5">
                 <span className="text-xs font-semibold uppercase tracking-wide text-brand-orange">
                   {p.category}
                 </span>
-                <h3 className="mt-1 font-heading text-lg font-bold text-navy">{p.title}</h3>
+                <h3 className="mt-1 font-heading text-lg font-bold text-navy">
+                  {p.title}
+                </h3>
                 <p className="mt-2 text-sm text-slate-500">{p.summary}</p>
               </div>
             </div>
@@ -62,7 +67,9 @@ export default async function RealisationsPage() {
                     {t.name.charAt(0)}
                   </span>
                   <div>
-                    <p className="font-heading text-sm font-bold text-navy">{t.name}</p>
+                    <p className="font-heading text-sm font-bold text-navy">
+                      {t.name}
+                    </p>
                     <p className="text-xs text-slate-500">{t.role}</p>
                   </div>
                 </div>

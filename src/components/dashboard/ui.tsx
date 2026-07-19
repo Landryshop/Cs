@@ -12,7 +12,9 @@ export function DashHeader({
   return (
     <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
       <div>
-        <h1 className="font-heading text-2xl font-extrabold text-navy">{title}</h1>
+        <h1 className="font-heading text-2xl font-extrabold text-navy">
+          {title}
+        </h1>
         {subtitle && <p className="mt-1 text-sm text-slate-500">{subtitle}</p>}
       </div>
       {action}
@@ -38,11 +40,15 @@ export function StatCard({
   };
   return (
     <div className="card flex items-center gap-4 p-5">
-      <span className={`flex h-12 w-12 items-center justify-center rounded-xl ${colors[accent]}`}>
+      <span
+        className={`flex h-12 w-12 items-center justify-center rounded-xl ${colors[accent]}`}
+      >
         <Icon className="text-xl" />
       </span>
       <div>
-        <div className="font-heading text-2xl font-extrabold text-navy">{value}</div>
+        <div className="font-heading text-2xl font-extrabold text-navy">
+          {value}
+        </div>
         <div className="text-sm text-slate-500">{label}</div>
       </div>
     </div>

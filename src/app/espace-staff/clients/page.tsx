@@ -42,7 +42,9 @@ export default async function StaffClientsPage() {
                 <td className="p-4 font-semibold">
                   {formatPrice(c.orders.reduce((s, o) => s + o.total, 0))}
                 </td>
-                <td className="p-4 text-slate-500">{formatDate(c.createdAt)}</td>
+                <td className="p-4 text-slate-500">
+                  {formatDate(c.createdAt)}
+                </td>
               </tr>
             ))}
             {clients.length === 0 && (

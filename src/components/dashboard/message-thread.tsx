@@ -52,16 +52,19 @@ export function MessageThread({
           messages.map((m) => {
             const mine = asStaff ? m.fromStaff : !m.fromStaff;
             return (
-              <div key={m.id} className={`flex ${mine ? "justify-end" : "justify-start"}`}>
+              <div
+                key={m.id}
+                className={`flex ${mine ? "justify-end" : "justify-start"}`}
+              >
                 <div
                   className={`max-w-[75%] rounded-2xl px-4 py-2.5 text-sm ${
-                    mine
-                      ? "bg-brand-orange text-white"
-                      : "bg-navy-50 text-navy"
+                    mine ? "bg-brand-orange text-white" : "bg-navy-50 text-navy"
                   }`}
                 >
                   {m.subject && m.subject !== "Message" && (
-                    <p className="mb-1 text-xs font-bold opacity-80">{m.subject}</p>
+                    <p className="mb-1 text-xs font-bold opacity-80">
+                      {m.subject}
+                    </p>
                   )}
                   <p>{m.body}</p>
                 </div>

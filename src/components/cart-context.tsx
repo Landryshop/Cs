@@ -67,7 +67,9 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const updateQuantity = (id: string, quantity: number) =>
     setItems((prev) =>
       prev
-        .map((i) => (i.id === id ? { ...i, quantity: Math.max(0, quantity) } : i))
+        .map((i) =>
+          i.id === id ? { ...i, quantity: Math.max(0, quantity) } : i
+        )
         .filter((i) => i.quantity > 0)
     );
 
@@ -84,7 +86,15 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   return (
     <CartContext.Provider
-      value={{ items, addItem, removeItem, updateQuantity, clear, count, total }}
+      value={{
+        items,
+        addItem,
+        removeItem,
+        updateQuantity,
+        clear,
+        count,
+        total,
+      }}
     >
       {children}
     </CartContext.Provider>

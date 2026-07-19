@@ -23,9 +23,12 @@ export function CatalogueClient({
         (active === "all" || p.categoryId === active) &&
         p.name.toLowerCase().includes(query.toLowerCase())
     );
-    if (sort === "price-asc") list = [...list].sort((a, b) => a.price - b.price);
-    if (sort === "price-desc") list = [...list].sort((a, b) => b.price - a.price);
-    if (sort === "name") list = [...list].sort((a, b) => a.name.localeCompare(b.name));
+    if (sort === "price-asc")
+      list = [...list].sort((a, b) => a.price - b.price);
+    if (sort === "price-desc")
+      list = [...list].sort((a, b) => b.price - a.price);
+    if (sort === "name")
+      list = [...list].sort((a, b) => a.name.localeCompare(b.name));
     return list;
   }, [products, active, query, sort]);
 
@@ -33,7 +36,9 @@ export function CatalogueClient({
     <div className="grid gap-8 lg:grid-cols-[260px_1fr]">
       <aside className="space-y-6">
         <div className="card p-5">
-          <h3 className="font-heading text-sm font-bold uppercase text-navy">Catégories</h3>
+          <h3 className="font-heading text-sm font-bold uppercase text-navy">
+            Catégories
+          </h3>
           <ul className="mt-4 space-y-1 text-sm">
             <li>
               <button

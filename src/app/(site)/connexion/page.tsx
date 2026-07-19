@@ -52,7 +52,9 @@ function LoginForm() {
 
         <form onSubmit={submit} className="mt-6 space-y-4">
           <label className="block">
-            <span className="mb-1 block text-sm font-medium text-navy">Email</span>
+            <span className="mb-1 block text-sm font-medium text-navy">
+              Email
+            </span>
             <div className="flex items-center rounded-md border border-slate-200 px-3 focus-within:border-brand-orange">
               <FiMail className="text-slate-400" />
               <input
@@ -66,7 +68,9 @@ function LoginForm() {
             </div>
           </label>
           <label className="block">
-            <span className="mb-1 block text-sm font-medium text-navy">Mot de passe</span>
+            <span className="mb-1 block text-sm font-medium text-navy">
+              Mot de passe
+            </span>
             <div className="flex items-center rounded-md border border-slate-200 px-3 focus-within:border-brand-orange">
               <FiLock className="text-slate-400" />
               <input
@@ -79,7 +83,11 @@ function LoginForm() {
               />
             </div>
           </label>
-          <button type="submit" disabled={loading} className="btn-orange w-full">
+          <button
+            type="submit"
+            disabled={loading}
+            className="btn-orange w-full"
+          >
             {loading ? "Connexion..." : "Se connecter"} <FiArrowRight />
           </button>
         </form>

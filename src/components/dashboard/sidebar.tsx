@@ -31,7 +31,11 @@ const iconMap: Record<string, IconType> = {
   users: FiUsers,
 };
 
-export type NavItem = { label: string; href: string; icon: keyof typeof iconMap };
+export type NavItem = {
+  label: string;
+  href: string;
+  icon: keyof typeof iconMap;
+};
 
 export function DashboardSidebar({
   items,
@@ -60,11 +64,15 @@ export function DashboardSidebar({
         <Logo variant="light" />
       </div>
       <div className="flex items-center gap-3 border-b border-white/10 p-5">
-        <span className={`flex h-10 w-10 items-center justify-center rounded-full ${accentBg} font-heading font-bold text-white`}>
+        <span
+          className={`flex h-10 w-10 items-center justify-center rounded-full ${accentBg} font-heading font-bold text-white`}
+        >
           {user.name.charAt(0)}
         </span>
         <div className="min-w-0">
-          <p className="truncate font-heading text-sm font-bold text-white">{user.name}</p>
+          <p className="truncate font-heading text-sm font-bold text-white">
+            {user.name}
+          </p>
           <p className="truncate text-xs text-slate-400">{user.email}</p>
         </div>
       </div>
@@ -126,7 +134,10 @@ export function DashboardSidebar({
       {/* Mobile drawer */}
       {open && (
         <div className="fixed inset-0 z-50 lg:hidden">
-          <div className="absolute inset-0 bg-black/50" onClick={() => setOpen(false)} />
+          <div
+            className="absolute inset-0 bg-black/50"
+            onClick={() => setOpen(false)}
+          />
           <div className="absolute left-0 top-0 h-full w-72 bg-navy-950">
             <button
               onClick={() => setOpen(false)}
