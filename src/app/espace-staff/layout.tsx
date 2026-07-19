@@ -11,6 +11,14 @@ const items: NavItem[] = [
   { label: "Messages", href: "/espace-staff/messages", icon: "message" },
 ];
 
+const adminItems: NavItem[] = [
+  {
+    label: "Journal d'activité",
+    href: "/espace-staff/activite",
+    icon: "activity",
+  },
+];
+
 export default async function StaffLayout({
   children,
 }: {
@@ -20,9 +28,11 @@ export default async function StaffLayout({
   if (!session) redirect("/connexion?espace=staff");
   if (session.role === "CLIENT") redirect("/espace-client");
 
+  const navItems = session.role === "ADMIN" ? [...items, ...adminItems] : items;
+
   return (
     <div className="flex min-h-screen flex-col bg-navy-50/40 lg:flex-row">
-      <DashboardSidebar items={items} user={session} accent="orange" />
+      <DashboardSidebar items={navItems} user={session} accent="orange" />
       <div className="flex-1 overflow-x-hidden p-5 lg:p-8">{children}</div>
     </div>
   );
