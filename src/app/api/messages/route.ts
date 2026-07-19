@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getSession } from "@/lib/auth";
 import { apiError, handleUnexpectedError } from "@/lib/api";
+import { messageSchema, parseBody } from "@/lib/validation";
 
 export async function POST(req: Request) {
   try {
@@ -10,10 +11,7 @@ export async function POST(req: Request) {
       return apiError("Non autorisé.", 401);
     }
 
-    const { subject, body, userId } = await req.json();
-    if (!body) {
-      return apiError("Message vide.", 400);
-    }
+    const { subject, body, userId } = await parseBody(req, messageSchema);
 
     const isStaff = session.role !== "CLIENT";
     const targetUserId = isStaff ? userId : session.id;

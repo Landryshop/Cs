@@ -3,20 +3,14 @@ import { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { createSession, hashPassword } from "@/lib/auth";
 import { apiError, handleUnexpectedError } from "@/lib/api";
+import { parseBody, registerSchema } from "@/lib/validation";
 
 export async function POST(req: Request) {
   try {
-    const { name, email, password, phone, company } = await req.json();
-
-    if (!name || !email || !password) {
-      return apiError("Nom, email et mot de passe sont requis.", 400);
-    }
-    if (String(password).length < 6) {
-      return apiError(
-        "Le mot de passe doit contenir au moins 6 caractères.",
-        400
-      );
-    }
+    const { name, email, password, phone, company } = await parseBody(
+      req,
+      registerSchema
+    );
 
     let user;
     try {

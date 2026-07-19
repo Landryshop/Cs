@@ -2,6 +2,8 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { requireStaff } from "@/lib/auth";
 import { apiError, handleUnexpectedError } from "@/lib/api";
+import { parseBody, productUpdateSchema } from "@/lib/validation";
+import type { Prisma } from "@prisma/client";
 
 export async function PATCH(
   req: Request,
@@ -11,16 +13,17 @@ export async function PATCH(
     const session = await requireStaff();
     if (!session) return apiError("Non autorisé.", 403);
 
-    const body = await req.json();
-    const data: Record<string, unknown> = {};
+    const body = await parseBody(req, productUpdateSchema);
+    const data: Prisma.ProductUpdateInput = {};
     if (body.name !== undefined) data.name = body.name;
     if (body.description !== undefined) data.description = body.description;
-    if (body.price !== undefined) data.price = Number(body.price);
-    if (body.stock !== undefined) data.stock = Number(body.stock);
-    if (body.categoryId !== undefined) data.categoryId = body.categoryId;
+    if (body.price !== undefined) data.price = body.price;
+    if (body.stock !== undefined) data.stock = body.stock;
+    if (body.categoryId !== undefined)
+      data.category = { connect: { id: body.categoryId } };
     if (body.brand !== undefined) data.brand = body.brand || null;
     if (body.image !== undefined) data.image = body.image || null;
-    if (body.featured !== undefined) data.featured = Boolean(body.featured);
+    if (body.featured !== undefined) data.featured = body.featured;
 
     const product = await prisma.product.update({
       where: { id: params.id },

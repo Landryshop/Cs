@@ -2,14 +2,11 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { createSession, verifyPassword } from "@/lib/auth";
 import { apiError, handleUnexpectedError } from "@/lib/api";
+import { loginSchema, parseBody } from "@/lib/validation";
 
 export async function POST(req: Request) {
   try {
-    const { email, password } = await req.json();
-
-    if (!email || !password) {
-      return apiError("Email et mot de passe sont requis.", 400);
-    }
+    const { email, password } = await parseBody(req, loginSchema);
 
     const user = await prisma.user.findUnique({ where: { email } });
     if (!user || !(await verifyPassword(password, user.password))) {

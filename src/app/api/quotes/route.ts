@@ -1,15 +1,15 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getSession } from "@/lib/auth";
-import { apiError, handleUnexpectedError } from "@/lib/api";
+import { handleUnexpectedError } from "@/lib/api";
+import { parseBody, quoteSchema } from "@/lib/validation";
 
 export async function POST(req: Request) {
   try {
-    const { name, email, phone, service, details, budget } = await req.json();
-
-    if (!name || !email || !service || !details) {
-      return apiError("Merci de remplir les champs obligatoires.", 400);
-    }
+    const { name, email, phone, service, details, budget } = await parseBody(
+      req,
+      quoteSchema
+    );
 
     const session = await getSession();
 
