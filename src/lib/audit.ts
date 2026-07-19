@@ -19,7 +19,11 @@ export type AuditAction =
   | "profile.update"
   | "settings.update"
   | "delivery.create"
-  | "delivery.update";
+  | "delivery.update"
+  | "export.orders"
+  | "export.products"
+  | "export.quotes"
+  | "report.view";
 
 type AuditContext = {
   userId?: string | null;
