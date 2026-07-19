@@ -1,6 +1,7 @@
 import { cookies } from "next/headers";
 import bcrypt from "bcryptjs";
 import {
+  ACCESS_TOKEN_TTL_SECONDS,
   SESSION_COOKIE,
   signSession,
   verifySession,
@@ -18,13 +19,14 @@ export async function verifyPassword(password: string, hash: string) {
   return bcrypt.compare(password, hash);
 }
 
+/** Sets the short-lived access-token cookie for the given identity. */
 export async function createSession(payload: SessionPayload) {
   const token = await signSession(payload);
   cookies().set(SESSION_COOKIE, token, {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
     sameSite: "lax",
-    maxAge: 60 * 60 * 24 * 7,
+    maxAge: ACCESS_TOKEN_TTL_SECONDS,
     path: "/",
   });
 }
@@ -44,4 +46,9 @@ export async function requireStaff(): Promise<SessionPayload | null> {
 
 export async function destroySession() {
   cookies().delete(SESSION_COOKIE);
+}
+
+/** Reads the raw access token from the cookie, if present. */
+export async function getAccessToken(): Promise<string | null> {
+  return cookies().get(SESSION_COOKIE)?.value ?? null;
 }

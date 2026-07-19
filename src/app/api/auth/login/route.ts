@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { createSession, verifyPassword } from "@/lib/auth";
+import { verifyPassword } from "@/lib/auth";
+import { issueSession } from "@/lib/tokens";
 import { apiError, handleUnexpectedError, tooManyRequests } from "@/lib/api";
 import { loginSchema, parseBody } from "@/lib/validation";
 import { getClientIp, rateLimit } from "@/lib/rate-limit";
@@ -23,7 +24,7 @@ export async function POST(req: Request) {
       return apiError("Identifiants invalides.", 401);
     }
 
-    await createSession({
+    await issueSession({
       id: user.id,
       name: user.name,
       email: user.email,

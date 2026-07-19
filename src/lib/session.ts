@@ -17,6 +17,12 @@ function resolveSecret(): string {
 const secret = new TextEncoder().encode(resolveSecret());
 
 export const SESSION_COOKIE = "cs_session";
+export const REFRESH_COOKIE = "cs_refresh";
+
+/** Access token lifetime (seconds). Kept short; renewed via refresh tokens. */
+export const ACCESS_TOKEN_TTL_SECONDS = 15 * 60;
+/** Refresh token lifetime (seconds). */
+export const REFRESH_TOKEN_TTL_SECONDS = 30 * 24 * 60 * 60;
 
 export type SessionPayload = {
   id: string;
@@ -25,11 +31,14 @@ export type SessionPayload = {
   role: "CLIENT" | "STAFF" | "ADMIN";
 };
 
-export async function signSession(payload: SessionPayload) {
+export async function signSession(
+  payload: SessionPayload,
+  ttlSeconds: number = ACCESS_TOKEN_TTL_SECONDS
+) {
   return new SignJWT({ ...payload })
     .setProtectedHeader({ alg: "HS256" })
     .setIssuedAt()
-    .setExpirationTime("7d")
+    .setExpirationTime(Math.floor(Date.now() / 1000) + ttlSeconds)
     .sign(secret);
 }
 
