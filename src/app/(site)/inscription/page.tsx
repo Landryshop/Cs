@@ -121,7 +121,7 @@ export default function InscriptionPage() {
                 value={form.password}
                 onChange={set("password")}
                 className={field}
-                placeholder="6 caractères minimum"
+                placeholder="8 caractères min., une lettre et un chiffre"
               />
             </label>
             <button

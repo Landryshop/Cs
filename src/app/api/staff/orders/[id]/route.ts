@@ -2,9 +2,7 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { requireStaff } from "@/lib/auth";
 import { apiError, handleUnexpectedError } from "@/lib/api";
-import { OrderStatus } from "@prisma/client";
-
-const allowed = Object.values(OrderStatus) as string[];
+import { orderStatusSchema, parseBody } from "@/lib/validation";
 
 export async function PATCH(
   req: Request,
@@ -14,10 +12,7 @@ export async function PATCH(
     const session = await requireStaff();
     if (!session) return apiError("Non autorisé.", 403);
 
-    const { status } = await req.json();
-    if (!allowed.includes(status)) {
-      return apiError("Statut invalide.", 400);
-    }
+    const { status } = await parseBody(req, orderStatusSchema);
 
     await prisma.order.update({
       where: { id: params.id },

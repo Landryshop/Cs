@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getSession, hashPassword, createSession } from "@/lib/auth";
 import { apiError, handleUnexpectedError } from "@/lib/api";
+import { parseBody, profileSchema } from "@/lib/validation";
 
 export async function PATCH(req: Request) {
   try {
@@ -10,7 +11,10 @@ export async function PATCH(req: Request) {
       return apiError("Non autorisé.", 401);
     }
 
-    const { name, phone, company, password } = await req.json();
+    const { name, phone, company, password } = await parseBody(
+      req,
+      profileSchema
+    );
 
     const data: {
       name?: string;
@@ -22,12 +26,6 @@ export async function PATCH(req: Request) {
     if (phone !== undefined) data.phone = phone;
     if (company !== undefined) data.company = company;
     if (password) {
-      if (String(password).length < 6) {
-        return apiError(
-          "Le mot de passe doit contenir au moins 6 caractères.",
-          400
-        );
-      }
       data.password = await hashPassword(password);
     }
 

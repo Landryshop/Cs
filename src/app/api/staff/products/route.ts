@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { requireStaff } from "@/lib/auth";
 import { apiError, handleUnexpectedError } from "@/lib/api";
+import { parseBody, productCreateSchema } from "@/lib/validation";
 import { slugify } from "@/lib/slug";
 
 export async function POST(req: Request) {
@@ -18,11 +19,7 @@ export async function POST(req: Request) {
       brand,
       image,
       featured,
-    } = await req.json();
-
-    if (!name || !categoryId || price == null) {
-      return apiError("Nom, catégorie et prix sont requis.", 400);
-    }
+    } = await parseBody(req, productCreateSchema);
 
     let slug = slugify(name);
     const existing = await prisma.product.findUnique({ where: { slug } });
@@ -32,13 +29,13 @@ export async function POST(req: Request) {
       data: {
         name,
         slug,
-        description: description || "",
-        price: Number(price),
-        stock: Number(stock) || 0,
+        description: description ?? "",
+        price,
+        stock: stock ?? 0,
         categoryId,
-        brand: brand || null,
-        image: image || null,
-        featured: Boolean(featured),
+        brand: brand ?? null,
+        image: image ?? null,
+        featured: featured ?? false,
       },
     });
 

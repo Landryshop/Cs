@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getSession } from "@/lib/auth";
 import { apiError, handleUnexpectedError } from "@/lib/api";
+import { orderSchema, parseBody } from "@/lib/validation";
 
 function reference() {
   return "CMD-" + Date.now().toString(36).toUpperCase();
@@ -14,13 +15,7 @@ export async function POST(req: Request) {
       return apiError("Vous devez être connecté.", 401);
     }
 
-    const { items } = (await req.json()) as {
-      items: { id: string; quantity: number }[];
-    };
-
-    if (!items || items.length === 0) {
-      return apiError("Le panier est vide.", 400);
-    }
+    const { items } = await parseBody(req, orderSchema);
 
     const products = await prisma.product.findMany({
       where: { id: { in: items.map((i) => i.id) } },
