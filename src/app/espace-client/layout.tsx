@@ -5,6 +5,7 @@ import { getSession } from "@/lib/auth";
 const items: NavItem[] = [
   { label: "Tableau de bord", href: "/espace-client", icon: "grid" },
   { label: "Mes commandes", href: "/espace-client/commandes", icon: "bag" },
+  { label: "Mes livraisons", href: "/espace-client/livraisons", icon: "truck" },
   { label: "Mes devis", href: "/espace-client/devis", icon: "file" },
   { label: "Mes factures", href: "/espace-client/factures", icon: "card" },
   { label: "Messagerie", href: "/espace-client/messagerie", icon: "message" },

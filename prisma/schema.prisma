@@ -29,6 +29,22 @@ enum QuoteStatus {
   REJECTED
 }
 
+enum DeliveryType {
+  HOME
+  ONLINE
+}
+
+enum DeliveryStatus {
+  PENDING
+  PREPARING
+  SHIPPED
+  IN_TRANSIT
+  OUT_FOR_DELIVERY
+  DELIVERED
+  AVAILABLE_ONLINE
+  CANCELLED
+}
+
 model User {
   id        String   @id @default(cuid())
   name      String
@@ -77,9 +93,42 @@ model Order {
   total     Float
   createdAt DateTime    @default(now())
 
-  userId String
-  user   User        @relation(fields: [userId], references: [id])
-  items  OrderItem[]
+  userId   String
+  user     User        @relation(fields: [userId], references: [id])
+  items    OrderItem[]
+  delivery Delivery?
+}
+
+model Delivery {
+  id             String         @id @default(cuid())
+  type           DeliveryType   @default(HOME)
+  status         DeliveryStatus @default(PENDING)
+  recipientName  String?
+  address        String?
+  city           String?
+  phone          String?
+  carrier        String?
+  trackingNumber String?
+  onlineUrl      String?
+  note           String?
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+
+  orderId String          @unique
+  order   Order           @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  events  DeliveryEvent[]
+}
+
+model DeliveryEvent {
+  id         String         @id @default(cuid())
+  status     DeliveryStatus
+  note       String?
+  location   String?
+  createdAt  DateTime       @default(now())
+  deliveryId String
+  delivery   Delivery       @relation(fields: [deliveryId], references: [id], onDelete: Cascade)
+
+  @@index([deliveryId])
 }
 
 model OrderItem {

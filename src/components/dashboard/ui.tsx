@@ -66,6 +66,10 @@ const statusStyles: Record<string, string> = {
   SENT: "bg-indigo-100 text-indigo-700",
   ACCEPTED: "bg-green-100 text-green-700",
   REJECTED: "bg-red-100 text-red-700",
+  PREPARING: "bg-blue-100 text-blue-700",
+  IN_TRANSIT: "bg-indigo-100 text-indigo-700",
+  OUT_FOR_DELIVERY: "bg-cyan-100 text-cyan-700",
+  AVAILABLE_ONLINE: "bg-teal-100 text-teal-700",
 };
 
 const statusLabels: Record<string, string> = {
@@ -79,6 +83,10 @@ const statusLabels: Record<string, string> = {
   SENT: "Envoyé",
   ACCEPTED: "Accepté",
   REJECTED: "Refusé",
+  PREPARING: "En préparation",
+  IN_TRANSIT: "En transit",
+  OUT_FOR_DELIVERY: "En cours de livraison",
+  AVAILABLE_ONLINE: "Disponible en ligne",
 };
 
 export function StatusBadge({ status }: { status: string }) {
