@@ -3,6 +3,8 @@ import { prisma } from "@/lib/prisma";
 import { requireStaff } from "@/lib/auth";
 import { apiError, handleUnexpectedError } from "@/lib/api";
 import { parseBody, productCreateSchema } from "@/lib/validation";
+import { logAudit } from "@/lib/audit";
+import { getClientIp } from "@/lib/rate-limit";
 import { slugify } from "@/lib/slug";
 
 export async function POST(req: Request) {
@@ -37,6 +39,12 @@ export async function POST(req: Request) {
         image: image ?? null,
         featured: featured ?? false,
       },
+    });
+
+    await logAudit("product.create", {
+      userId: session.id,
+      ip: getClientIp(req),
+      metadata: { productId: product.id, name: product.name },
     });
 
     return NextResponse.json({ ok: true, product });

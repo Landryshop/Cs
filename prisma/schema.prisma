@@ -165,3 +165,16 @@ model Contact {
   message   String
   createdAt DateTime @default(now())
 }
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  action    String
+  userId    String?
+  ip        String?
+  metadata  String?
+  createdAt DateTime @default(now())
+
+  @@index([action])
+  @@index([userId])
+  @@index([createdAt])
+}
